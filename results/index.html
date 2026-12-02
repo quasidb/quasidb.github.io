@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Live results: the Mood Ladder EA, tracked on FX Blue | QDB</title>
-<meta name="description" content="Live, independently tracked results of the QDB Mood Ladder EA on FX Blue, wins and losses alike. Demo account, tracked since 16 Nov 2026.">
+<title>Live results: the Mood Ladder EA since 16 Nov 2026 | QDB</title>
+<meta name="description" content="Live results of the QDB Mood Ladder EA since it went live on 16 Nov 2026, wins and losses alike. Demo account.">
 <link rel="canonical" href="https://quasidb.com/results/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="QDB Trading Desk">
 <meta property="og:url" content="https://quasidb.com/results/">
-<meta property="og:title" content="Mood Ladder EA: live results, tracked on FX Blue">
-<meta property="og:description" content="Every trade since 16 Nov 2026, published live by FX Blue. Wins and losses, nothing hidden.">
+<meta property="og:title" content="Mood Ladder EA: live results since 16 Nov 2026">
+<meta property="og:description" content="Every trade since 16 Nov 2026. Wins and losses, nothing hidden.">
 <meta property="og:image" content="https://quasidb.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b0f17">
@@ -31,10 +31,15 @@ h1 em{color:var(--accent)}
 .chart-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;align-items:baseline;margin-bottom:12px}
 .chart-top h2{font-size:22px;margin:0}
 .chart-top small{font-family:var(--mono);font-size:13px;color:var(--dim)}
-.frame{background:#fff;border-radius:12px;overflow:hidden;height:360px}
-.frame iframe{display:block;width:100%;height:100%;border:0}
-@media (max-width:640px){.frame{height:260px}.chart{padding:12px}}
-.chart .disc a{color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stats div{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.stats .big{grid-column:span 2}
+.stats b{display:block;font-family:var(--mono);font-size:26px;line-height:1.15}
+.stats .big b{font-size:44px;color:var(--buy)}
+.stats b.neg{color:var(--sell)}
+.stats span{font-size:14px;color:var(--muted)}
+.stats i{font-style:normal}
+@media (max-width:700px){.stats{grid-template-columns:1fr 1fr}.stats .big b{font-size:34px}.stats b{font-size:22px}.chart{padding:12px}}
 .how{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
 @media (max-width:700px){.how{grid-template-columns:1fr}}
 .how div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--muted);font-size:17px}
@@ -54,29 +59,30 @@ h1 em{color:var(--accent)}
 
 <main class="wrap">
   <header class="hero">
-    <span class="kick">Live · Tracked by FX Blue · Nothing hidden</span>
+    <span class="kick">Live · Since 16 Nov 2026 · Nothing hidden</span>
     <h1>The Mood Ladder EA, <em>live</em></h1>
-    <p class="lead">Talk is cheap, so here's the scoreboard. Every trade our Mood Ladder EA has taken since <b>16 November 2026</b> is published straight from the trading terminal to <b>FX Blue</b>, an independent tracking site. We don't pick the good weeks. <b>Losing weeks will show here too.</b></p>
+    <p class="lead">Talk is cheap, so here's the scoreboard. Every trade our Mood Ladder EA has taken since it went live on <b>16 November 2026</b> counts, measured from that day's balance. We don't pick the good weeks. <b>Losing weeks will show here too.</b></p>
     <div class="facts">
       <span class="demo">⚠ <b>Demo account</b></span>
       <span>Tracking since <b>16 Nov 2026</b> · <b id="days">2 weeks</b></span>
-      <span>Stats by <b>FX Blue</b>, updated live</span>
+      <span>Taken straight from the <b>trade history</b></span>
     </div>
   </header>
 
-  <section class="chart" aria-label="Cumulative profit chart from FX Blue">
+  <section class="chart" id="eaBox" aria-label="Mood Ladder EA results since 16 Nov 2026">
     <div class="chart-top">
-      <h2>Cumulative profit</h2>
-      <small>Account: quasireality · live from FX Blue</small>
+      <h2>Since 16 Nov 2026</h2>
+      <small><span data-ea="asof">16 Nov – 2 Dec 2026</span></small>
     </div>
-    <div class="frame">
-      <iframe src="https://www.fxblue.com/fxbluechart.aspx?c=ch_cumulativeprofit&amp;id=quasireality" title="Mood Ladder EA cumulative profit, from FX Blue" loading="lazy"></iframe>
+    <div class="stats">
+      <div class="big"><b data-ea="ret">+7.37%</b><span>return on the 16 Nov balance</span></div>
+      <div class="big"><b data-ea="net">+$248.16</b><span>net profit</span></div>
+      <div><b data-ea="trades">54</b><span>trades · <i data-ea="wl">35 won · 18 lost</i></span></div>
+      <div><b data-ea="win">64.8%</b><span>win rate</span></div>
+      <div><b data-ea="pf">1.38</b><span>profit factor</span></div>
+      <div><b>$<i data-ea="close">3,614.32</i></b><span>balance now, from $<i data-ea="open">3,366.16</i></span></div>
     </div>
-    <div class="row">
-      <a class="btn primary" href="https://www.fxblue.com/users/quasireality" target="_blank" rel="noopener" data-goatcounter-click="results-fxblue">Full stats on FX Blue ↗</a>
-      <a class="btn" href="https://www.fxblue.com/users/quasireality/stats" target="_blank" rel="noopener" data-goatcounter-click="results-fxblue-stats">Drawdown, win rate and every trade ↗</a>
-    </div>
-    <p class="disc">The chart and figures come from <a href="https://www.fxblue.com/users/quasireality" target="_blank" rel="noopener">FX Blue</a>, not from us. Past performance, and demo performance especially, is no guarantee of future results.</p>
+    <p class="disc">Counted from the day the Mood Ladder EA went live, 16 Nov 2026. Earlier test versions ran on the same demo account and are not part of these results. Past performance, and demo performance especially, is no guarantee of future results.</p>
   </section>
 
   <section class="sec" id="ea">
@@ -86,7 +92,7 @@ h1 em{color:var(--accent)}
       <div><span>01</span><b>Climbs the mood ladder</b>It adds a position at each rung as the market climbs the Risk Calculation ladder, the crowd's mood from caution to confidence.</div>
       <div><span>02</span><b>Stands aside at Denial and Doubt</b>When the mood turns to Denial or Doubt, it stops adding and waits.</div>
       <div><span>03</span><b>The VIX picks the direction</b>The fear gauge decides whether it climbs the ladder long or short.</div>
-      <div><span>04</span><b>Exits as one basket</b>The trades close together as a basket. There's no stop on each single trade, so risk is managed on the whole basket. That's why the drawdown on FX Blue matters as much as the profit.</div>
+      <div><span>04</span><b>Exits as one basket</b>The trades close together as a basket. There's no stop on each single trade, so risk is managed on the whole basket. That's why the losing days matter as much as the profit.</div>
     </div>
   </section>
 
@@ -102,10 +108,12 @@ h1 em{color:var(--accent)}
 
   <div class="risk"><b>Demo account, not a signal service, not financial advice.</b> These results come from a demo account, so there's no real slippage or real-money pressure, and live results can be worse. A strategy with no stop on each trade can have deep drawdowns. Trading on margin carries a high level of risk, and you can lose more than you expect. Only trade with money you can afford to lose.</div>
 
-  <p class="foot">Results: <a href="https://www.fxblue.com/users/quasireality" target="_blank" rel="noopener">FX Blue, account quasireality</a>. Educational only, not financial advice. <a href="../">Back to QDB Trading Desk</a></p>
+  <p class="foot">Results: Mood Ladder EA demo account, from 16 Nov 2026. Educational only, not financial advice. <a href="../">Back to QDB Trading Desk</a></p>
 </main>
 
+<script src="ea.js"></script>
 <script>
+fetch('../data/ea.json', {cache:'no-cache'}).then(function(r){ return r.json(); }).then(function(d){ QDBEA.fill(document.getElementById('eaBox'), d); }).catch(function(){});
 (function(){
   var start = Date.UTC(2026, 10, 16), d = Math.floor((Date.now() - start) / 864e5), el = document.getElementById('days');
   if (d < 1) return;

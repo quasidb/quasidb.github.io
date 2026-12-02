@@ -1,0 +1,16 @@
+{
+  "name": "Mood Ladder EA",
+  "account": "demo",
+  "start": "2026-11-16",
+  "asof": "2026-12-02",
+  "opening_balance": 3366.16,
+  "closing_balance": 3614.32,
+  "net_profit": 248.16,
+  "return_pct": 7.37,
+  "trades": 54,
+  "won": 35,
+  "lost": 18,
+  "win_rate": 64.8,
+  "profit_factor": 1.38,
+  "source": "Dave's trade report, 16 Nov to 2 Dec 2026"
+}

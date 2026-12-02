@@ -326,12 +326,17 @@ td.lock a:hover{color:var(--accent)}
 .hr-tags .demo{border-color:rgba(251,191,36,.55);color:#fbbf24}
 .hr-chart{display:block;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px;text-decoration:none;color:var(--text)}
 .hr-chart:hover{border-color:#86efac}
-.hr-frame{background:#fff;border-radius:10px;overflow:hidden;height:240px;position:relative}
-.hr-frame iframe{display:block;width:100%;height:100%;border:0;pointer-events:none}
+.hr-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.hr-stats div{background:var(--bg2,#0f1520);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.hr-stats b{display:block;font-family:var(--mono);font-size:24px;line-height:1.15}
+.hr-stats span{font-size:13px;color:var(--muted)}
+.hr-stats .hr-big{grid-column:1/-1}
+.hr-stats .hr-big b{font-size:40px;color:#86efac}
+.hr-stats b.neg{color:#fca5a5}
 .hr-chart small{display:flex;justify-content:space-between;gap:10px;margin-top:8px;font-family:var(--mono);font-size:12px;color:var(--dim)}
 .hr-chart small b{color:#86efac;font-weight:700}
 @media (max-width:980px){.hr-grid{grid-template-columns:1fr;padding:26px 22px}}
-@media (max-width:480px){.hr-grid{padding:22px 16px}.hr-frame{height:200px}}
+@media (max-width:480px){.hr-grid{padding:22px 16px}.hr-stats b{font-size:20px}.hr-stats .hr-big b{font-size:34px}}
 .hsetups{padding:56px 0 40px}
 .hs-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:36px;align-items:center;background:linear-gradient(135deg,rgba(245,184,61,.10),rgba(59,130,246,.05));border:1px solid rgba(245,184,61,.35);border-radius:var(--radius);padding:40px}
 .hsetups .kicker{color:#f5b83d}
@@ -562,17 +567,23 @@ nav .wrap{gap:20px;position:relative}
   <div class="wrap">
     <div class="hr-grid reveal">
       <div>
-        <div class="kicker">Live · Tracked by FX Blue</div>
+        <div class="kicker">Live results · Since 16 Nov 2026</div>
         <h2>Our EA's results, <em>in public</em></h2>
-        <p class="hr-lead">The Mood Ladder EA trades the crowd's mood on its own. Every trade since <b>16 Nov 2026</b> is published live by FX Blue, an independent tracker. <b>Good weeks and bad weeks, nothing hidden.</b></p>
+        <p class="hr-lead">The Mood Ladder EA trades the crowd's mood on its own. Every trade since it went live on <b>16 Nov 2026</b> counts, measured from that day's balance. <b>Good weeks and bad weeks, nothing hidden.</b></p>
         <div class="hr-tags"><span class="demo">⚠ Demo account</span><span>Since 16 Nov 2026</span></div>
         <div class="cta-row">
           <a href="results/?ref=home" class="btn btn-primary" data-goatcounter-click="home-results">See the live results →</a>
         </div>
       </div>
       <a class="hr-chart" href="results/?ref=home-chart" data-goatcounter-click="home-results-chart" aria-label="Open the live results page">
-        <div class="hr-frame"><iframe data-src="https://www.fxblue.com/fxbluechart.aspx?c=ch_cumulativeprofit&amp;id=quasireality" title="Mood Ladder EA cumulative profit, from FX Blue" tabindex="-1"></iframe></div>
-        <small><span>Cumulative profit · FX Blue</span><b>Full stats →</b></small>
+        <div class="hr-stats" id="eaStats">
+          <div class="hr-big"><b data-ea="ret">+7.37%</b><span>return since 16 Nov</span></div>
+          <div><b data-ea="net">+$248.16</b><span>net profit</span></div>
+          <div><b data-ea="trades">54</b><span>trades</span></div>
+          <div><b data-ea="win">64.8%</b><span>win rate</span></div>
+          <div><b data-ea="pf">1.38</b><span>profit factor</span></div>
+        </div>
+        <small><span data-ea="asof">16 Nov – 2 Dec 2026</span><b>Full results →</b></small>
       </a>
     </div>
   </div>
@@ -1671,15 +1682,14 @@ function gcEvent(name){ try{ window.goatcounter && goatcounter.count && goatcoun
 b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',String(o));b.textContent=o?'Close':'Menu';});
 document.getElementById('navlinks').addEventListener('click',function(e){if(e.target.closest('a')&&n.classList.contains('open')){n.classList.remove('open');b.setAttribute('aria-expanded','false');b.textContent='Menu';}});})();
 </script>
+<script src="results/ea.js"></script>
 <script>
-/* Live results band: load the FX Blue chart only when the band comes near the screen. */
+/* Live results band: Mood Ladder EA figures since 16 Nov, from data/ea.json. */
 (function(){
-  var f = document.querySelector('#results iframe[data-src]');
-  if (!f) return;
-  function go(){ if (!f.src) f.src = f.getAttribute('data-src'); }
-  if (!('IntersectionObserver' in window)) return go();
-  var io = new IntersectionObserver(function(e){ if (e[0].isIntersecting) { go(); io.disconnect(); } }, {rootMargin:'300px'});
-  io.observe(f);
+  var box = document.getElementById('eaStats'); if (!box) return;
+  fetch('data/ea.json', {cache:'no-cache'}).then(function(r){ return r.json(); }).then(function(d){
+    window.QDBEA && window.QDBEA.fill(document.getElementById('results'), d);
+  }).catch(function(){});
 })();
 /* Setups to watch band: load the live scan only when the band comes near the screen. */
 (function(){
