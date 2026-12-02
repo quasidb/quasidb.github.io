@@ -51,6 +51,10 @@ h1 em{color:var(--accent)}
 .how div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--muted);font-size:17px}
 .how b{display:block;color:var(--text);margin-bottom:2px}
 .how span{font-family:var(--mono);color:var(--accent);font-size:13px}
+.ladder{margin-top:16px;background:#0b0f17;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.ladder img{display:block;width:100%;height:auto}
+.ladder figcaption{font-family:var(--mono);font-size:13px;color:var(--dim);padding:10px 14px;border-top:1px solid var(--line)}
+.ladder figcaption a{color:var(--muted)}
 .rule{margin-top:26px;border:1px solid rgba(245,184,61,.45);background:rgba(245,184,61,.07);border-radius:16px;padding:16px 18px;font-size:18px;max-width:52em}
 .rule b{color:var(--accent)}
 .risk{margin-top:16px;border:1px solid rgba(239,68,68,.45);background:rgba(239,68,68,.06);border-radius:16px;padding:16px 18px;font-size:16px;color:var(--muted);max-width:52em}
@@ -67,7 +71,7 @@ h1 em{color:var(--accent)}
   <header class="hero">
     <span class="kick">Live · Since 16 Nov 2026 · Nothing hidden</span>
     <h1>The Mood Ladder EA, <em>live</em></h1>
-    <p class="lead">Talk is cheap, so here's the scoreboard. Every trade our Mood Ladder EA has taken since it went live on <b>16 November 2026</b> counts, measured from that day's balance. We don't pick the good weeks. <b>Losing weeks will show here too.</b></p>
+    <p class="lead">Every trade our Mood Ladder EA has taken since it went live on <b>16 November 2026</b> counts, measured from that day's balance. We don't pick the good weeks. <b>Losing weeks will show here too.</b></p>
     <div class="facts">
       <span class="demo">⚠ <b>Demo account</b></span>
       <span>Tracking since <b>16 Nov 2026</b> · <b id="days">2 weeks</b></span>
@@ -95,11 +99,15 @@ h1 em{color:var(--accent)}
 
   <section class="sec" id="ea">
     <h2>What the Mood Ladder EA does</h2>
-    <p>It's the QDB way of reading the crowd, turned into rules and left to run on a server, so nobody's feelings get a vote.</p>
+    <p>It reads the current market sentiment and trades accordingly, it's the QDB way of reading the crowd, turned into rules and left to run on a server.</p>
+    <figure class="ladder">
+      <a href="mood-ladder.jpg" target="_blank" rel="noopener"><img src="mood-ladder.jpg" width="1280" height="714" loading="lazy" alt="The Mood Ladder EA's scaling engine. Market mood is a ladder of rungs: 0 Capitulation (max fear), 1 Extreme Fear, 2 Fear, 3a Doubt, 3b Denial, 4 Complacency, 5 Euphoria, 6 Dominance (max bulls). Above 3b the EA buys up the ladder, scaling into longs at 4, 5 and 6. Below 3a it shorts down the ladder, scaling into shorts at 2, 1 and 0. 3a and 3b are no man's land, a buffer zone: sentiment must clear both rungs to trigger a buy or a sell."></a>
+      <figcaption>How it works: the ladder scaling engine. <a href="mood-ladder.jpg" target="_blank" rel="noopener">Open full size</a></figcaption>
+    </figure>
     <div class="how">
-      <div><span>01</span><b>Climbs the mood ladder</b>It adds a position at each rung as the market climbs the Risk Calculation ladder, the crowd's mood from caution to confidence.</div>
-      <div><span>02</span><b>Stands aside at Denial and Doubt</b>When the mood turns to Denial or Doubt, it stops adding and waits.</div>
-      <div><span>03</span><b>The VIX picks the direction</b>The fear gauge decides whether it climbs the ladder long or short.</div>
+      <div><span>01</span><b>Buys up the ladder</b>Once sentiment clears Denial (3b), it scales into longs, adding at Complacency, Euphoria and Dominance (4, 5 and 6).</div>
+      <div><span>02</span><b>Shorts down the ladder</b>Once sentiment drops below Doubt (3a), it scales into shorts, adding at Fear, Extreme Fear and Capitulation (2, 1 and 0).</div>
+      <div><span>03</span><b>Waits in no man's land</b>Doubt and Denial (3a and 3b) are a buffer zone. Sentiment has to clear both rungs before it buys or sells.</div>
       <div><span>04</span><b>Exits as one basket, with an emergency brake</b>The trades normally close together as a basket at a profit. Every trade also has a <b style="display:inline">stop loss at 5 × ATR</b>, an emergency brake that cuts it if the market runs hard the wrong way.</div>
     </div>
   </section>
