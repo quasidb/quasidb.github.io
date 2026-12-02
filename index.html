@@ -1684,12 +1684,10 @@ document.getElementById('navlinks').addEventListener('click',function(e){if(e.ta
 </script>
 <script src="results/ea.js"></script>
 <script>
-/* Live results band: Mood Ladder EA figures since 16 Nov, from data/ea.json. */
+/* Live results band: Mood Ladder EA figures since 16 Nov, from the live feed, else data/ea.json. */
 (function(){
   var box = document.getElementById('eaStats'); if (!box) return;
-  fetch('data/ea.json', {cache:'no-cache'}).then(function(r){ return r.json(); }).then(function(d){
-    window.QDBEA && window.QDBEA.fill(document.getElementById('results'), d);
-  }).catch(function(){});
+  window.QDBEA && window.QDBEA.load(document.getElementById('results'), '');
 })();
 /* Setups to watch band: load the live scan only when the band comes near the screen. */
 (function(){
