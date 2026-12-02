@@ -3,7 +3,7 @@
    data/ea.json is the fallback if the feed is unset, down, or ever reports another start date. */
 (function(){
   'use strict';
-  var FEED = '';            // Apps Script web app URL (ends in /exec). Empty = use data/ea.json only.
+  var FEED = 'https://script.google.com/macros/s/AKfycbz_SMeMaHFnPjxTuTo4O8Mhph2TfxZltGDJ4bqWnFdAjLRLuT0ILMxl3rjwL-7MzgVIEg/exec';            // Apps Script web app URL (ends in /exec). Empty = use data/ea.json only.
   var START = '2026-11-16'; // never show anything that starts earlier
   var M = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   function day(iso){ var p = iso.split('-'); return +p[2] + ' ' + M[+p[1] - 1] + ' ' + p[0]; }
