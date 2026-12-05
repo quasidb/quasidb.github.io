@@ -56,6 +56,21 @@
 .remind p{font-size:17px;margin-top:4px}
 .bwrap{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px}
 .bwrap svg{display:block;width:100%;height:auto;border-radius:12px}
+.wide{width:min(1180px,calc(100vw - 32px));position:relative;left:50%;transform:translateX(-50%)}
+.chart{width:100%}
+.dayhead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:2px 4px 10px}
+.clock{font-family:var(--mono);font-size:30px;font-weight:700;color:var(--accent)}
+.dlab{color:var(--dim);font-size:15px}
+.dctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.dctl input{flex:1;min-width:200px;accent-color:var(--accent);min-height:34px}
+.readout{display:grid;gap:8px;margin-top:12px}
+.rrow{display:grid;grid-template-columns:70px 1.1fr 1.3fr 1fr 1.6fr;gap:10px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px}
+.rrow .cur{font-family:var(--mono);font-weight:700;font-size:19px}
+.rrow .meter{display:block;margin-top:6px;height:14px;background:#0a1220;border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.rrow .meter i{display:block;height:100%;background:var(--accent)}
+.rrow .st{font-weight:700}
+.rrow small{display:block;color:var(--dim);font-size:12px;font-family:var(--mono);letter-spacing:.05em;text-transform:uppercase}
+@media (max-width:760px){.rrow{grid-template-columns:58px 1fr 1fr;gap:6px 10px;font-size:16px}.rrow .pw,.rrow .st{grid-column:1/-1}}
 .bleg{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:16px;color:var(--muted);margin:4px 4px 10px}
 .bleg i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:7px;vertical-align:-1px}
 .bub{cursor:pointer;outline:none}
@@ -103,7 +118,7 @@
     <h1>The QDB Sheet, <em>explained</em></h1>
     <p class="lead">Every tab in plain English: <b>what it shows</b>, where the data comes from, <b>how to read it</b>, and the mistake people usually make. Then the questions new users ask most, and the <b>QDB bubbles</b>, corner by corner.</p>
     <nav class="toc" aria-label="On this page">
-      <a href="#questions">Most common questions</a><a href="#bubbles">🫧 The bubbles + diagram</a><a href="#tabs">Every tab</a><a href="#s-scores">Scores</a><a href="#s-signals">Signal engine</a><a href="#s-crowd">Crowd positioning</a><a href="#s-failure">Failure rate</a><a href="#s-mood">Mood</a><a href="#s-pairs">Pair tabs</a>
+      <a href="#questions">Most common questions</a><a href="#bubbles">🫧 The bubbles + diagram</a><a href="#bubble-day">▶️ A day of bubbles</a><a href="#tabs">Every tab</a><a href="#s-scores">Scores</a><a href="#s-signals">Signal engine</a><a href="#s-crowd">Crowd positioning</a><a href="#s-failure">Failure rate</a><a href="#s-mood">Mood</a><a href="#s-pairs">Pair tabs</a>
     </nav>
     <div class="idea"><b>The one idea behind everything:</b> most retail traders lose money, so the sheet treats the crowd as a <b>contrarian</b> indicator. Crowd mostly <b>long</b> = bearish read. Crowd mostly <b>short</b> = bullish read. Nearly every tab measures what the crowd is doing, and whether price is punishing them.</div>
   </header>
@@ -157,70 +172,28 @@
     </div>
     <p>And one more: <b>each bubble is a currency</b> (AUD, CAD, CHF, EUR, GBP, JPY, NZD, USD), not a pair. It's the average retail position across every pair that currency appears in. To judge a pair, read its two bubbles together: one strong and crowd-short, the other weak and crowd-long.</p>
 
-    <div class="bwrap" id="bubble-diagram">
+    <div class="bwrap wide" id="bubble-diagram">
       <div class="bleg"><span><i style="background:#22c55e"></i>✓ Normal: crowd losing</span><span><i style="background:#f97316"></i>✗ Abnormal: crowd winning ("payday")</span><span><i style="background:#3b82f6"></i>Mixed: crowd unwinding</span><span><i style="background:#9ca3af"></i>Middle: little to read</span></div>
-      <svg viewBox="0 0 700 530" role="img" aria-labelledby="bdTitle">
-        <title id="bdTitle">Example bubble chart. Top is crowd long, bottom crowd short, right crowd buying, left crowd selling, size is price strength. Illustration only, not live data.</title>
-        <rect width="700" height="530" fill="#0f1522"/>
-        <!-- liquidity edges -->
-        <rect x="70" y="30" width="610" height="42" fill="#fb923c" opacity=".07"/>
-        <rect x="70" y="408" width="610" height="42" fill="#fb923c" opacity=".07"/>
-        <text x="676" y="47" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="13" fill="#fb923c" opacity=".85">STOP-LOSS / LIQUIDITY AREA</text>
-        <text x="676" y="444" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="13" fill="#fb923c" opacity=".85">STOP-LOSS / LIQUIDITY AREA</text>
-        <!-- grid -->
-        <g stroke="#26324a" stroke-width="1">
-          <line x1="70" y1="30" x2="680" y2="30"/><line x1="70" y1="135" x2="680" y2="135"/><line x1="70" y1="345" x2="680" y2="345"/><line x1="70" y1="450" x2="680" y2="450"/>
-          <line x1="121" y1="30" x2="121" y2="450"/><line x1="248" y1="30" x2="248" y2="450"/><line x1="502" y1="30" x2="502" y2="450"/><line x1="629" y1="30" x2="629" y2="450"/>
-        </g>
-        <line x1="70" y1="240" x2="680" y2="240" stroke="#3a4866" stroke-width="1.5"/>
-        <line x1="375" y1="30" x2="375" y2="450" stroke="#e8edf6" stroke-width="1.5" opacity=".7"/>
-        <!-- quadrant labels -->
-        <g font-family="Space Grotesk,sans-serif" font-weight="700" font-size="16" opacity=".55">
-          <text x="672" y="228" text-anchor="end" fill="#fca5a5">BEARISH CORNER ↗</text>
-          <text x="80" y="262" fill="#86efac">↙ BULLISH CORNER</text>
-          <text x="80" y="228" fill="#93c5fd">↖ Mixed · leaning bullish</text>
-          <text x="672" y="262" text-anchor="end" fill="#93c5fd">Mixed · leaning bearish ↘</text>
-        </g>
-        <!-- axes -->
-        <g font-family="JetBrains Mono,monospace" font-size="14" fill="#a3afc5">
-          <text x="62" y="35" text-anchor="end">100</text><text x="62" y="140" text-anchor="end">75</text><text x="62" y="245" text-anchor="end">50</text><text x="62" y="350" text-anchor="end">25</text><text x="62" y="455" text-anchor="end">0</text>
-          <text x="121" y="472" text-anchor="middle">−10</text><text x="248" y="472" text-anchor="middle">−5</text><text x="375" y="472" text-anchor="middle">0</text><text x="502" y="472" text-anchor="middle">5</text><text x="629" y="472" text-anchor="middle">10</text>
-        </g>
-        <g font-family="Space Grotesk,sans-serif" font-size="17" fill="#e8edf6">
-          <text x="80" y="508">← crowd SELLING</text>
-          <text x="375" y="508" text-anchor="middle" fill="#a3afc5">shift since start</text>
-          <text x="672" y="508" text-anchor="end">crowd BUYING →</text>
-          <text transform="translate(20 240) rotate(-90)" text-anchor="middle" font-size="15" fill="#a3afc5">crowd % long (100 = all long)</text>
-        </g>
-        <!-- bubbles -->
-        <g font-family="Space Grotesk,sans-serif" font-weight="700" fill="#fff" text-anchor="middle" style="paint-order:stroke" stroke-linejoin="round">
-          <g class="bub" tabindex="0" role="button" data-t="✓ Normal · top-right" data-say="The crowd is <b>long and still buying</b>, and the bubble is <b>small</b>: the currency is performing poorly. The crowd is piling into a loser, so the contrarian read is working.">
-            <circle cx="578" cy="80" r="11" fill="#22c55e" stroke="#e8edf6" stroke-width="1.5"/>
-            <text x="560" y="86" text-anchor="end" font-size="17" stroke="#0f1522" stroke-width="4">✓ NORMAL</text></g>
-          <g class="bub" tabindex="0" role="button" data-t="✗ Abnormal · top-right · payday" data-say="The crowd is <b>long, still buying, and the currency is strong</b>, so they're winning. That's unusual and rarely lasts: expect the bubble to <b>shrink</b> as price turns, or to <b>leave the corner</b> as longs are stopped out or bank profit.">
-            <circle cx="477" cy="148" r="52" fill="#f97316" stroke="#e8edf6" stroke-width="1.5"/>
-            <text x="477" y="146" font-size="15" stroke="#7c2d12" stroke-width="4">✗ ABNORMAL</text><text x="477" y="166" font-size="15" stroke="#7c2d12" stroke-width="4">payday</text></g>
-          <g class="bub" tabindex="0" role="button" data-t="Mixed · top-left" data-say="The crowd is <b>long but now selling</b>: reducing longs or taking profit. Leans slightly <b>bullish</b>. Often drifts back toward the middle as positioning rebalances.">
-            <circle cx="248" cy="156" r="36" fill="#3b82f6" stroke="#e8edf6" stroke-width="1.5"/>
-            <text x="248" y="153" font-size="16" stroke="#1e3a8a" stroke-width="4">Mixed</text><text x="248" y="172" font-size="13" stroke="#1e3a8a" stroke-width="4">leaning bullish</text></g>
-          <g class="bub" tabindex="0" role="button" data-t="Middle · quiet" data-say="The crowd is <b>roughly balanced</b> and has hardly moved since the start of the period. Little to read from positioning. Common early in the day on the Daily view, before the crowd has moved.">
-            <circle cx="375" cy="240" r="32" fill="#9ca3af" stroke="#e8edf6" stroke-width="1.5"/>
-            <text x="375" y="246" font-size="16" stroke="#374151" stroke-width="4">Quiet</text></g>
-          <g class="bub" tabindex="0" role="button" data-t="✗ Abnormal · bottom-left · payday" data-say="The crowd is <b>short, still selling, and the currency is weak</b>, so they're winning. Unusual: expect the tiny bubble to <b>grow</b> as price turns, or to <b>leave the corner</b> as shorts are stopped out or bank profit.">
-            <circle cx="299" cy="324" r="12" fill="#f97316" stroke="#e8edf6" stroke-width="1.5"/>
-            <text x="280" y="330" text-anchor="end" font-size="17" stroke="#0f1522" stroke-width="4">✗ payday</text></g>
-          <g class="bub" tabindex="0" role="button" data-t="Mixed · bottom-right" data-say="The crowd is <b>short but now buying</b>: covering shorts or taking profit. Leans slightly <b>bearish</b>. Often drifts back toward the middle as positioning rebalances.">
-            <circle cx="502" cy="324" r="36" fill="#3b82f6" stroke="#e8edf6" stroke-width="1.5"/>
-            <text x="502" y="321" font-size="16" stroke="#1e3a8a" stroke-width="4">Mixed</text><text x="502" y="340" font-size="13" stroke="#1e3a8a" stroke-width="4">leaning bearish</text></g>
-          <g class="bub" tabindex="0" role="button" data-t="✓ Normal · bottom-left" data-say="The crowd is <b>short and still selling</b>, and the bubble is <b>big</b>: the currency is performing well. The crowd is selling a winner, so the contrarian read is working.">
-            <circle cx="172" cy="398" r="50" fill="#22c55e" stroke="#e8edf6" stroke-width="1.5"/>
-            <text x="172" y="404" font-size="18" stroke="#14532d" stroke-width="4">✓ NORMAL</text></g>
-        </g>
-      </svg>
+      <div class="chart" id="exChart" role="img" aria-label="Example bubble chart. Top is crowd long, bottom crowd short, right crowd buying, left crowd selling, size is price strength. Illustration only, not live data."></div>
       <div class="bcap" id="bcap" aria-live="polite"><span class="t">Tap a bubble</span>Each one explains what that position and size mean. Example bubbles only, not live data.</div>
     </div>
 
     <div class="note gold"><h4>In one line</h4><b>✓ Normal</b> = the crowd is losing: <b>small bubble top-right, big bubble bottom-left</b>. Price is punishing their positioning, proof intraday that retail is trading counter-trend (buying as price falls, selling as price rises). <b>✗ Abnormal</b> = the crowd is winning ("payday"). That's unusual, so the bubble tends to change size or leave the corner soon after.</div>
+
+    <h3 style="margin-top:30px" id="bubble-day">▶️ A typical day watching the bubbles</h3>
+    <p>This is the bit that makes it click. Press play and watch two currencies through one trading day. <b>Where</b> a bubble goes is the crowd. <b>How big</b> it gets is price. Watch what price does to the crowd's favourite.</p>
+    <div class="bwrap wide day">
+      <div class="dayhead"><span class="clock" id="dClock">00:00</span><span class="dlab">UK time · example day, not live data</span></div>
+      <div class="chart" id="dayChart" role="img" aria-label="Animated example day: EUR drifts to the top-right and shrinks as the crowd buys it and price falls; JPY drifts to the bottom-left and grows as the crowd sells it and price rises."></div>
+      <div class="dctl">
+        <button type="button" class="btn primary" id="dPlay" data-goatcounter-click="sheet-faq-day-play">▶ Play the day</button>
+        <button type="button" class="btn" id="dReplay">↺ Replay</button>
+        <input type="range" id="dTime" min="0" max="22" step="0.05" value="0" aria-label="Time of day">
+      </div>
+      <div class="readout" id="dRead"></div>
+      <div class="bcap" id="dCap" aria-live="polite"></div>
+    </div>
+    <div class="note gold"><h4>The penny-drop moment</h4>A bubble <b>growing</b> while it sinks to the bottom-left isn't random: the crowd is <b>short and adding shorts</b>, and price is rising against them. A bubble <b>shrinking</b> while it climbs to the top-right is the mirror image: the crowd is <b>long and adding longs</b>, and price keeps falling. Price is punishing their positioning. That's ✓ Normal.</div>
 
     <h3 style="margin-top:28px" id="bubble-corners">Reading the bubbles corner by corner</h3>
     <div class="corners">
@@ -477,10 +450,108 @@ document.querySelectorAll(".qa .lnk").forEach(a=>a.addEventListener("click",e=>{
   history.replaceState(null,"",a.getAttribute("href"));
   try{navigator.clipboard.writeText(url).then(()=>{toast.classList.add("on");setTimeout(()=>toast.classList.remove("on"),1400)})}catch(err){}
 }));
-/* bubble diagram: tap a bubble to explain it */
-const cap=document.getElementById("bcap"), bubs=document.querySelectorAll(".bub");
-function say(b){bubs.forEach(x=>x.classList.toggle("on",x===b));cap.innerHTML='<span class="t">'+b.dataset.t+'</span>'+b.dataset.say;track("sheet-faq-bubble-tap");}
-bubs.forEach(b=>{b.addEventListener("click",()=>say(b));b.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();say(b)}})});
+/* ===== bubble charts: drawn to fit the screen (wide on desktop, taller on mobile) ===== */
+const X0=-12,X1=12;
+function geo(el){
+  const w=el.clientWidth||700, wide=w>=720;
+  const VW=wide?1100:700, VH=wide?470:660, m={l:wide?66:74,r:18,t:20,b:wide?72:96};
+  const PW=VW-m.l-m.r, PH=VH-m.t-m.b, fs=wide?17:27;
+  return {wide,VW,VH,m,PW,PH,fs,X:x=>m.l+(x-X0)/(X1-X0)*PW,Y:y=>m.t+(100-y)/100*PH,R:f=>f*PH};
+}
+function frame(g){
+  const {m,PW,fs}=g, L=m.l, Rt=m.l+PW, lf=Math.round(fs*.78), mono='font-family="JetBrains Mono,monospace"', sans='font-family="Space Grotesk,sans-serif"';
+  let s=`<rect width="${g.VW}" height="${g.VH}" fill="#0f1522"/>`;
+  s+=`<rect x="${L}" y="${g.Y(100)}" width="${PW}" height="${g.Y(90)-g.Y(100)}" fill="#fb923c" opacity=".07"/><rect x="${L}" y="${g.Y(10)}" width="${PW}" height="${g.Y(0)-g.Y(10)}" fill="#fb923c" opacity=".07"/>`;
+  s+=`<g ${mono} font-size="${lf}" fill="#fb923c" opacity=".85" text-anchor="end"><text x="${Rt-8}" y="${g.Y(100)+lf+5}">STOP-LOSS / LIQUIDITY AREA</text><text x="${Rt-8}" y="${g.Y(0)-8}">STOP-LOSS / LIQUIDITY AREA</text></g>`;
+  s+='<g stroke="#26324a" stroke-width="1">';
+  [0,25,75,100].forEach(v=>s+=`<line x1="${L}" y1="${g.Y(v)}" x2="${Rt}" y2="${g.Y(v)}"/>`);
+  [-10,-5,5,10].forEach(v=>s+=`<line x1="${g.X(v)}" y1="${g.Y(100)}" x2="${g.X(v)}" y2="${g.Y(0)}"/>`);
+  s+=`</g><line x1="${L}" y1="${g.Y(50)}" x2="${Rt}" y2="${g.Y(50)}" stroke="#3a4866" stroke-width="1.5"/><line x1="${g.X(0)}" y1="${g.Y(100)}" x2="${g.X(0)}" y2="${g.Y(0)}" stroke="#e8edf6" stroke-width="1.5" opacity=".6"/>`;
+  s+=`<g ${sans} font-weight="700" font-size="${lf}" opacity=".6"><text x="${Rt-8}" y="${g.Y(50)-10}" text-anchor="end" fill="#fca5a5">BEARISH CORNER ↗</text><text x="${L+8}" y="${g.Y(50)+lf+8}" fill="#86efac">↙ BULLISH CORNER</text><text x="${L+8}" y="${g.Y(50)-10}" fill="#93c5fd">↖ Mixed · leaning bullish</text><text x="${Rt-8}" y="${g.Y(50)+lf+8}" text-anchor="end" fill="#93c5fd">Mixed · leaning bearish ↘</text></g>`;
+  s+=`<g ${mono} font-size="${lf}" fill="#a3afc5">`;
+  [0,25,50,75,100].forEach(v=>s+=`<text x="${L-8}" y="${g.Y(v)+lf*.35}" text-anchor="end">${v}</text>`);
+  [-10,-5,0,5,10].forEach(v=>s+=`<text x="${g.X(v)}" y="${g.Y(0)+lf+8}" text-anchor="middle">${v<0?"−"+(-v):v}</text>`);
+  s+=`</g><g ${sans} font-size="${fs}" fill="#e8edf6"><text x="${L}" y="${g.VH-16}">← crowd SELLING</text>${g.wide?`<text x="${L+PW/2}" y="${g.VH-16}" text-anchor="middle" fill="#a3afc5">shift since the start of the day</text>`:""}<text x="${Rt}" y="${g.VH-16}" text-anchor="end">crowd BUYING →</text>`;
+  s+=`<text transform="translate(${Math.round(fs*.85)} ${g.Y(50)}) rotate(-90)" text-anchor="middle" font-size="${lf}" fill="#a3afc5">crowd % long (100 = all long)</text></g>`;
+  return s;
+}
+function bubble(g,b,attrs=""){
+  const cx=g.X(b.x), cy=g.Y(b.y), r=Math.max(4,g.R(b.r)), fs=g.fs, inside=r>=fs*1.5;
+  let s=`<g ${attrs}><circle cx="${cx}" cy="${cy}" r="${r}" fill="${b.c}" stroke="#e8edf6" stroke-width="1.5"/>`;
+  const st=`style="paint-order:stroke" stroke-linejoin="round" font-family="Space Grotesk,sans-serif" font-weight="700" fill="#fff"`;
+  if(inside){
+    const f1=Math.min(fs,r*.42), f2=Math.min(fs*.78,r*.34);
+    s+=`<text x="${cx}" y="${cy+(b.l2?-2:f1*.35)}" text-anchor="middle" font-size="${f1}" stroke="${b.d}" stroke-width="4" ${st}>${b.l1}</text>`;
+    if(b.l2) s+=`<text x="${cx}" y="${cy+f2+2}" text-anchor="middle" font-size="${f2}" stroke="${b.d}" stroke-width="4" ${st}>${b.l2}</text>`;
+  } else {
+    const left=b.side!=="right";
+    s+=`<text x="${left?cx-r-8:cx+r+8}" y="${cy+fs*.35}" text-anchor="${left?"end":"start"}" font-size="${fs}" stroke="#0f1522" stroke-width="5" ${st}>${b.l1}${b.l2?" · "+b.l2:""}</text>`;
+  }
+  return s+"</g>";
+}
+const svgOpen=g=>`<svg viewBox="0 0 ${g.VW} ${g.VH}" xmlns="http://www.w3.org/2000/svg">`;
+
+/* --- the example chart (tap a bubble) --- */
+const EX=[
+ {x:8,y:88,r:.026,c:"#22c55e",d:"#14532d",l1:"✓ NORMAL",t:"✓ Normal · top-right",say:"The crowd is <b>long and still buying</b>, and the bubble is <b>small</b>: the currency is performing poorly. The crowd is piling into a loser, so the contrarian read is working."},
+ {x:4,y:72,r:.124,c:"#f97316",d:"#7c2d12",l1:"✗ ABNORMAL",l2:"payday",t:"✗ Abnormal · top-right · payday",say:"The crowd is <b>long, still buying, and the currency is strong</b>, so they're winning. That's unusual and rarely lasts: expect the bubble to <b>shrink</b> as price turns, or to <b>leave the corner</b> as longs are stopped out or bank profit."},
+ {x:-5,y:70,r:.086,c:"#3b82f6",d:"#1e3a8a",l1:"Mixed",l2:"leaning bullish",t:"Mixed · top-left",say:"The crowd is <b>long but now selling</b>: reducing longs or taking profit. Leans slightly <b>bullish</b>. Often drifts back toward the middle as positioning rebalances."},
+ {x:0,y:50,r:.076,c:"#9ca3af",d:"#374151",l1:"Quiet",t:"Middle · quiet",say:"The crowd is <b>roughly balanced</b> and has hardly moved since the start of the period. Little to read from positioning. Common early in the day on the Daily view, before the crowd has moved."},
+ {x:-3,y:30,r:.029,c:"#f97316",d:"#7c2d12",l1:"✗ payday",t:"✗ Abnormal · bottom-left · payday",say:"The crowd is <b>short, still selling, and the currency is weak</b>, so they're winning. Unusual: expect the tiny bubble to <b>grow</b> as price turns, or to <b>leave the corner</b> as shorts are stopped out or bank profit."},
+ {x:5,y:30,r:.086,c:"#3b82f6",d:"#1e3a8a",l1:"Mixed",l2:"leaning bearish",t:"Mixed · bottom-right",say:"The crowd is <b>short but now buying</b>: covering shorts or taking profit. Leans slightly <b>bearish</b>. Often drifts back toward the middle as positioning rebalances."},
+ {x:-8,y:12,r:.119,c:"#22c55e",d:"#14532d",l1:"✓ NORMAL",t:"✓ Normal · bottom-left",say:"The crowd is <b>short and still selling</b>, and the bubble is <b>big</b>: the currency is performing well. The crowd is selling a winner, so the contrarian read is working."}];
+const exEl=document.getElementById("exChart"), cap=document.getElementById("bcap"); let exOn=-1;
+function drawEx(){const g=geo(exEl);exEl.innerHTML=svgOpen(g)+frame(g)+EX.map((b,i)=>bubble(g,b,`class="bub${i===exOn?" on":""}" data-i="${i}" tabindex="0" role="button" aria-label="${b.t}"`)).join("")+"</svg>";}
+function say(i){exOn=i;const b=EX[i];cap.innerHTML='<span class="t">'+b.t+'</span>'+b.say;drawEx();track("sheet-faq-bubble-tap");}
+exEl.addEventListener("click",e=>{const b=e.target.closest(".bub");if(b)say(+b.dataset.i)});
+exEl.addEventListener("keydown",e=>{const b=e.target.closest(".bub");if(b&&(e.key==="Enter"||e.key===" ")){e.preventDefault();say(+b.dataset.i);exEl.querySelector(`.bub[data-i="${b.dataset.i}"]`).focus()}});
+
+/* --- a typical day (animation) --- */
+// keyframes: [hour, shift since start, % long, price strength 0-1]
+const DAY=[
+ {k:"EUR",keys:[[0,.4,52,.5],[4,.8,53,.48],[8,2,57,.42],[11,3.8,64,.33],[14,5.8,72,.23],[17,7.8,80,.15],[20,9,86,.1],[22,9.4,88,.08]],
+  why:"crowd <b>long</b> and buying · price <b>falling</b>",st:"shrinking ↓ price is punishing the longs"},
+ {k:"JPY",keys:[[0,-.4,48,.5],[4,-.8,47,.52],[8,-2,43,.58],[11,-3.8,36,.67],[14,-5.8,28,.77],[17,-7.8,20,.86],[20,-9,14,.92],[22,-9.4,12,.95]],
+  why:"crowd <b>short</b> and selling · price <b>rising</b>",st:"growing ↑ price is punishing the shorts"},
+ {k:"GBP",keys:[[0,.2,50,.5],[8,-.6,51,.52],[14,.5,49,.48],[22,.2,50,.5]],why:"crowd balanced · price flat",st:"quiet: little to read"}];
+const STEPS=[
+ [0,"🌙 The open","Every bubble starts near the <b>middle</b> at a similar size. Nobody has moved yet, so there's little to read. Don't judge the Daily view this early."],
+ [5,"🇬🇧 London wakes up","EUR starts to slip, and the crowd <b>buys the dip</b>: EUR drifts <b>right</b> (buying) and <b>up</b> (longer). JPY rallies, and the crowd <b>sells into it</b>: JPY drifts <b>left</b> and <b>down</b>."],
+ [10,"⚖️ Price is punishing them","The more the crowd buys EUR, the weaker EUR gets, so its bubble <b>shrinks</b>. The more they short JPY, the stronger JPY gets, so its bubble <b>grows</b>. That's the size telling you who's winning."],
+ [14,"🇺🇸 New York","The textbook picture: a <b>small bubble top-right</b> (EUR) and a <b>big bubble bottom-left</b> (JPY). ✓ Normal: the crowd is on the wrong side of both."],
+ [19,"🎯 Near the edges","Both are heading into the <b>stop-loss / liquidity areas</b>. Watch for the exit: when stops trigger and profits are taken, bubbles move away from the corner. A weak, crowd-long EUR against a strong, crowd-short JPY is the kind of pairing the Top 3 Bubble Trades looks for. Always check the charts first."]];
+const lerp=(a,b,t)=>a+(b-a)*t, ease=t=>t*t*(3-2*t);
+function at(keys,h){for(let i=1;i<keys.length;i++){if(h<=keys[i][0]){const a=keys[i-1],b=keys[i],t=ease((h-a[0])/(b[0]-a[0]));return [lerp(a[1],b[1],t),lerp(a[2],b[2],t),lerp(a[3],b[3],t)]}}const z=keys[keys.length-1];return [z[1],z[2],z[3]];}
+const rOf=s=>.035+s*.11;
+function colour(c,x){return c.k==="GBP"||Math.abs(x)<1.5?["#9ca3af","#374151"]:["#22c55e","#14532d"];}
+const dEl=document.getElementById("dayChart"), dRead=document.getElementById("dRead"), dCap=document.getElementById("dCap"), dClock=document.getElementById("dClock"), dTime=document.getElementById("dTime"), dPlay=document.getElementById("dPlay");
+let H=0, playing=false, last=0, lastStep=-1;
+function drawDay(){
+  const g=geo(dEl); let s=svgOpen(g)+frame(g);
+  DAY.forEach(c=>{ if(c.k==="GBP") return;
+    for(let h=0;h<H-.25;h+=1){const [x,y,p]=at(c.keys,h);s+=`<circle cx="${g.X(x)}" cy="${g.Y(y)}" r="${Math.max(3,g.R(rOf(p))*.22)}" fill="#e8edf6" opacity="${.12+.35*h/22}"/>`;}
+  });
+  DAY.forEach(c=>{const [x,y,p]=at(c.keys,H),[col,dk]=colour(c,x);s+=bubble(g,{x,y,r:rOf(p),c:col,d:dk,l1:c.k,side:x<0?"right":"left"});});
+  dEl.innerHTML=s+"</svg>";
+  const hh=Math.floor(H), mm=Math.floor((H-hh)*60/15)*15;
+  dClock.textContent=String(hh).padStart(2,"0")+":"+String(mm).padStart(2,"0");
+  dTime.value=H;
+  dRead.innerHTML=DAY.map(c=>{const [x,y,p]=at(c.keys,H),[col]=colour(c,x),moving=Math.abs(x)>=1.5&&c.k!=="GBP";
+    return `<div class="rrow"><span class="cur" style="color:${col}">${c.k}</span><span><small>Crowd</small>${Math.round(y)}% long</span><span><small>Since the open</small>${x>.5?"buying":x<-.5?"selling":"flat"} (${x>=0?"+":"−"}${Math.abs(x).toFixed(1)})</span><span class="pw"><small>Price strength</small><span class="meter"><i style="width:${Math.round(p*100)}%"></i></span></span><span class="st" style="color:${moving?"#86efac":"var(--muted)"}">${moving?"Bubble "+c.st:c.k==="GBP"?"Quiet: little to read":"Near the middle: little to read yet"}</span></div>`}).join("");
+  let si=0; STEPS.forEach((st,i)=>{if(H>=st[0])si=i}); if(si!==lastStep){lastStep=si;dCap.innerHTML=`<span class="t">${STEPS[si][1]}</span>${STEPS[si][2]}`;}
+}
+function tick(ts){ if(!playing) return; if(last) H=Math.min(22,H+(ts-last)/1000); last=ts; drawDay(); if(H>=22){stop();dPlay.textContent="▶ Play again";return} requestAnimationFrame(tick); }
+function play(){ if(H>=22) H=0; playing=true; last=0; dPlay.textContent="⏸ Pause"; requestAnimationFrame(tick); }
+function stop(){ playing=false; dPlay.textContent="▶ Play"; }
+dPlay.addEventListener("click",()=>playing?stop():play());
+document.getElementById("dReplay").addEventListener("click",()=>{H=0;lastStep=-1;drawDay();play();track("sheet-faq-day-replay")});
+dTime.addEventListener("input",()=>{stop();H=+dTime.value;drawDay()});
+// start playing the first time it scrolls into view (unless reduced motion is on)
+const calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(!calm&&"IntersectionObserver" in window){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();if(H===0)play();}},{threshold:.5});io.observe(dEl);}
+
+drawEx(); drawDay();
+let rz; window.addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{drawEx();drawDay()},150)});
 </script>
 </body>
 </html>
