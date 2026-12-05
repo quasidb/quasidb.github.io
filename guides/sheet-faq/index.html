@@ -198,7 +198,7 @@ details.more>summary:hover{border-color:var(--accent)}
 
     <details class="qa" id="q-fresh"><summary>13. How fresh is the data?</summary><div class="a"><p>Most feeds update every <b>15–60 minutes</b>. Google Finance prices can lag about <b>20 minutes</b>. COT is <b>weekly</b>. The 🩺 System Status tab says whether the feeds are healthy.</p><a class="lnk" href="#q-fresh">🔗 link to this answer</a></div></details>
 
-    <details class="qa" id="q-edit"><summary>14. Can I edit the sheet?</summary><div class="a"><p>Only the <b>blue input cells</b>. Formula and memory cells keep everything running, and editing a memory cell can <b>erase weeks of history</b>.</p><a class="lnk" href="#q-edit">🔗 link to this answer</a></div></details>
+    <details class="qa" id="q-edit"><summary>14. Can I edit the sheet?</summary><div class="a"><p><b>No.</b> Subscribers have <b>view-only</b> access, so nothing you do can change or break the sheet. It all updates automatically.</p><a class="lnk" href="#q-edit">🔗 link to this answer</a></div></details>
 
     <details class="qa" id="q-signal"><summary>15. Is any of this a trading signal I should follow?</summary><div class="a"><p><b>No.</b> It's a research tool describing crowd positioning and how past setups behaved. Never trade sentiment on its own: use it with your own technical and fundamental analysis and strict risk management. Every trading decision, and its risk, is yours.</p><a class="lnk" href="#q-signal">🔗 link to this answer</a></div></details>
   </section>
@@ -364,7 +364,7 @@ details.more>summary:hover{border-color:var(--accent)}
         <div><dt>What it shows</dt><dd>Per pair: QDB Score, level signal (BUY ≥ 8 / SELL ≤ 6), 24 h score change and Δ signal (±3), cohort status, ATR stop, mood and oil allow flags, market context.</dd></div>
         <div><dt>Data</dt><dd>QDB Scores, QDB Memory, SL &amp; TP Planner, FX Pair Risk Matrix.</dd></div>
         <div><dt>How to read it</dt><dd>1 = bullish, −1 = bearish, 0 = nothing. "BLOCKED" after a symbol = a gate stopped it.</dd></div>
-        <div class="miss"><dt>Common mistake</dt><dd>Editing it. It's plumbing for Signal House.</dd></div></dl></article>
+        <div class="miss"><dt>Common mistake</dt><dd>Treating it as a trading signal on its own. It's a behind-the-scenes feed for Signal House, so read the signals there.</dd></div></dl></article>
       <article class="tab" id="t-risk-matrix"><h3>🧮 FX Pair Risk Matrix</h3><dl>
         <div><dt>What it shows</dt><dd>Today's risk regime (risk-on or risk-off, from the mood score + VIX), each currency's risk weight (AUD and NZD risk-on; USD, JPY and CHF safe havens), the oil filter for CAD, and buy/sell allowed per pair.</dd></div>
         <div><dt>Data</dt><dd>🧭 Risk Calculation, the VIX, USOil SSI.</dd></div>
@@ -480,7 +480,7 @@ details.more>summary:hover{border-color:var(--accent)}
       <article class="tab" id="t-backend"><h3>Feeds, memories and helpers</h3><dl>
         <div><dt>What it shows</dt><dd>The live feeds, price and pivot data, tickers, index data, COT, the 🧠 memory tabs, news, 🩺 System Status, Mood Ladder and the Event Logger.</dd></div>
         <div><dt>How to read it</dt><dd>You never need to open these; they keep everything else running. 🩺 System Status says whether the feeds are healthy, and the <b>Event Logger</b> lists every change to the sheet.</dd></div>
-        <div class="miss"><dt>Common mistake</dt><dd>Editing a "memory" cell. Most remember their own last value, so one edit can erase weeks of history.</dd></div></dl></article>
+        <div class="miss"><dt>Common mistake</dt><dd>Reading too much into a single snapshot. Look at the summary tabs that use them instead.</dd></div></dl></article>
     </div>
   </section>
 
