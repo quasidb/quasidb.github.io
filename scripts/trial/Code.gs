@@ -54,6 +54,7 @@ var CONFIG = {
     paypalYear: 'https://paypal.me/quasidb/220USD',     // Christmas deal, until 31 Dec 2026
     setups: 'https://quasidb.com/setups/?ref=trial-email',
     guide: 'https://quasidb.com/guides/sentiment-in-a-system/?ref=trial-email',
+    faq: 'https://quasidb.com/guides/sheet-faq/?ref=trial-email',
     discord: 'https://discord.gg/2Ccf67favj'
   },
   // Launch offer: Basic = everything (Sheet included) until this date.
@@ -226,6 +227,7 @@ function sendWelcome_(email, name, ends) {
     'fundamental analysis and strict risk management.',
     '',
     'Free extras: today\'s setups ' + CONFIG.LINKS.setups,
+    'Stuck on a tab? Every tab explained, plus the bubbles: ' + CONFIG.LINKS.faq,
     'How it fits a trading system: ' + CONFIG.LINKS.guide,
     'Questions? Just reply to this email.',
     '',
