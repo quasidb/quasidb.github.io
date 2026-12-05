@@ -91,6 +91,44 @@
 .corner .two .ok b{color:#86efac} .corner .two .ab b{color:#fdba74}
 .corner .next{margin-top:10px;font-size:17px}
 .corner .next b{color:var(--accent)}
+[hidden]{display:none!important}
+.pace{margin-top:14px;font-size:18px;color:var(--muted);max-width:44em}
+.pace b{color:var(--text)}
+details.more{margin-top:12px}
+details.more>summary{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 18px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);font-weight:700;cursor:pointer;list-style:none}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary:before{content:"＋";color:var(--accent)}
+details.more[open]>summary:before{content:"－"}
+details.more>summary:hover{border-color:var(--accent)}
+.breather{display:grid;grid-template-columns:140px 1fr;gap:20px;align-items:center;margin-top:34px;background:linear-gradient(135deg,rgba(245,184,61,.08),rgba(59,130,246,.06));border:1px solid rgba(245,184,61,.3);border-radius:22px;padding:24px}
+@media (max-width:640px){.breather{grid-template-columns:1fr;text-align:left}.coffee{justify-self:center}}
+.breather p{color:var(--muted);margin-top:10px}.breather p b{color:var(--text)}
+.done{list-style:none;margin-top:10px;display:grid;gap:6px}
+.done li{font-size:17px}.done li:before{content:"✓ ";color:var(--buy);font-weight:700}
+.steam{fill:none;stroke:#e8edf6;stroke-width:4;stroke-linecap:round;opacity:0;animation:steam 3.2s ease-in-out infinite}
+.s2{animation-delay:1s}.s3{animation-delay:2s}
+@keyframes steam{0%{opacity:0;transform:translateY(10px)}35%{opacity:.55}100%{opacity:0;transform:translateY(-14px)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips button{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:99px;padding:9px 15px;font-size:16px;min-height:44px}
+.chips button[aria-pressed="true"]{background:rgba(245,184,61,.14);border-color:var(--accent);color:var(--text);font-weight:700}
+.chips button span{font-family:var(--mono);font-size:13px;color:var(--dim);margin-left:6px}
+.deck{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:14px}
+.flip{perspective:1400px;cursor:pointer;outline:none;scroll-margin-top:80px}
+.flip .in{display:grid;height:100%;transition:transform .65s cubic-bezier(.2,.75,.25,1);transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.face{grid-area:1/1;-webkit-backface-visibility:hidden;backface-visibility:hidden;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px;min-height:200px}
+.flip:hover .face,.flip:focus-visible .face{border-color:rgba(245,184,61,.6)}
+.face.back{transform:rotateY(180deg);background:linear-gradient(160deg,#18213a,#141b2b);border-color:rgba(245,184,61,.45)}
+.face .emo{font-size:34px;line-height:1}
+.face h3{font-size:20px}
+.face .tz{color:var(--muted);font-size:17px}
+.face .hint{margin-top:auto;font-family:var(--mono);font-size:13px;color:var(--accent);letter-spacing:.04em}
+.face .lab{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.face .lab.warn{color:#fca5a5}
+.face .bt{font-size:16px}
+.face .src{font-size:13px;color:var(--dim);font-family:var(--mono)}
+.gnext{margin-top:14px}
+@media (prefers-reduced-motion:reduce){.flip .in{transition:none}.steam{animation:none;opacity:.4}}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--accent);color:#1a1205;font-weight:700;padding:10px 18px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
 .toast.on{opacity:1}
 </style>
@@ -117,6 +155,7 @@
     <p class="kick">QDB Guide · The QDB Sheet · FAQ</p>
     <h1>The QDB Sheet, <em>explained</em></h1>
     <p class="lead">Every tab in plain English: <b>what it shows</b>, where the data comes from, <b>how to read it</b>, and the mistake people usually make. Then the questions new users ask most, and the <b>QDB bubbles</b>, corner by corner.</p>
+    <p class="pace">☕ <b>No need to read it all.</b> Start with <a href="#questions">the questions</a> and <a href="#bubbles">the bubbles</a>. The tab reference further down is there for later, one small group at a time.</p>
     <nav class="toc" aria-label="On this page">
       <a href="#questions">Most common questions</a><a href="#bubbles">🫧 The bubbles + diagram</a><a href="#bubble-day">▶️ A day of bubbles</a><a href="#tabs">Every tab</a><a href="#s-scores">Scores</a><a href="#s-signals">Signal engine</a><a href="#s-crowd">Crowd positioning</a><a href="#s-failure">Failure rate</a><a href="#s-mood">Mood</a><a href="#s-pairs">Pair tabs</a>
     </nav>
@@ -196,6 +235,8 @@
     <div class="note gold"><h4>The penny-drop moment</h4>A bubble <b>growing</b> while it sinks to the bottom-left isn't random: the crowd is <b>short and adding shorts</b>, and price is rising against them. A bubble <b>shrinking</b> while it climbs to the top-right is the mirror image: the crowd is <b>long and adding longs</b>, and price keeps falling. Price is punishing their positioning. That's ✓ Normal.</div>
 
     <h3 style="margin-top:28px" id="bubble-corners">Reading the bubbles corner by corner</h3>
+    <p class="muted">Every corner, what a normal and an abnormal size mean there, and what usually happens next.</p>
+    <details class="more"><summary>Open the corner-by-corner guide</summary>
     <div class="corners">
       <div class="corner bear" id="corner-top-right">
         <h3>↗️ Top-right</h3>
@@ -230,6 +271,7 @@
         <p class="next"><b>Little to read</b> from positioning. Common early in the day on the Daily view, before the crowd has moved.</p>
       </div>
     </div>
+    </details>
 
     <h3 style="margin-top:28px">The bubble tabs</h3>
     <div class="tabs">
@@ -255,9 +297,21 @@
   </section>
 
   <!-- ===================== EVERY TAB ===================== -->
+  <section class="sec breather" aria-label="Take a break">
+    <div class="coffee" aria-hidden="true"><svg viewBox="0 0 120 120" width="120" height="120">
+      <path class="steam s1" d="M45 42c-6-8 6-12 0-20s6-12 0-20"/><path class="steam s2" d="M60 42c-6-8 6-12 0-20s6-12 0-20"/><path class="steam s3" d="M75 42c-6-8 6-12 0-20s6-12 0-20"/>
+      <path d="M28 52h64v26a24 24 0 0 1-24 24H52a24 24 0 0 1-24-24z" fill="#f5b83d"/><path d="M92 58h6a12 12 0 0 1 0 24h-8" fill="none" stroke="#f5b83d" stroke-width="7" stroke-linecap="round"/>
+      <rect x="20" y="104" width="80" height="6" rx="3" fill="#26324a"/></svg></div>
+    <div>
+      <h2>That's the essentials. Grab a coffee.</h2>
+      <ul class="done"><li>The one idea behind the sheet</li><li>The 15 questions new users ask</li><li>How to read the bubbles, and why they grow and shrink</li></ul>
+      <p>That's plenty to start your trial with. Everything below is a <b>reference</b>: open one group when you reach that tab in the sheet, and flip a card only when you're curious. No need to read it all.</p>
+    </div>
+  </section>
+
   <section class="sec" id="tabs">
-    <h2>Every tab, explained</h2>
-    <p>In the order they sit in the sheet. Each card says what the tab shows, where its data comes from, how to read it, and the mistake people usually make.</p>
+    <h2>The tab reference</h2>
+    <p class="muted">Pick a group. Tap a card to flip it: the front says what the tab is, the back says how to read it and what to watch out for.</p>
 
     <p class="grp" id="s-start">1 · Start here</p>
     <div class="tabs">
@@ -549,6 +603,76 @@ dTime.addEventListener("input",()=>{stop();H=+dTime.value;drawDay()});
 // start playing the first time it scrolls into view (unless reduced motion is on)
 const calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 if(!calm&&"IntersectionObserver" in window){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();if(H===0)play();}},{threshold:.5});io.observe(dEl);}
+
+/* ===== flip-card tab reference, one group at a time ===== */
+const TEASE={
+ "t-daily-weekly":["🫧","Every currency as a bubble: how long the crowd is, what it's done since the open, and price strength."],
+ "t-trails":["🫧","The journey, not just the position: where each currency started and the path it took."],
+ "t-bubble-guide":["📖","The map of the bubble chart: the four corners and the liquidity edges."],
+ "t-top3":["🥇","The strongest and weakest bubbles paired into ranked ideas, plus a 48-hour crowd trend."],
+ "t-disclaimer":["📄","The risk warning and a short trader's guide. Read it once."],
+ "t-start-here":["👋","The welcome page: buttons to every section, videos, and today's score for all 28 pairs."],
+ "t-dashboard":["📊","Everything on one page: system health, failure rate, news, crowd vs price and 11 charts."],
+ "t-scores":["🏆","One score out of 14 for every pair, and every check behind it."],
+ "t-api":["🔌","The raw myfxbook numbers for every pair, plus a bar chart of every score."],
+ "t-top12":["📊","The 12 pairs where the crowd is most lopsided."],
+ "t-signal-house":["🏠","Every strategy in one place, the safety gates, and the slots that feed MT5."],
+ "t-signal-feed":["📡","The plumbing behind Signal House: one signal row per pair."],
+ "t-risk-matrix":["🧮","Is today risk-on or risk-off, and which buys and sells that blocks."],
+ "t-sltp":["🛡️","Stops and targets sized to how much each pair really moves."],
+ "t-ig":["🔀","A second broker's crowd (IG), averaged with myfxbook, plus the small weekend crowd."],
+ "t-ssi":["📡","FXCM's crowd index, with 48-hour charts and the latest crossovers."],
+ "t-extremes":["🌡️","Five ways to see who's lopsided, and which way the crowd is moving."],
+ "t-vol-delta":["⚖️","How much long and short volume the crowd added or cut today and this week."],
+ "t-cohorts":["👥","Old money vs new money, and whether the crowd is doubling down or giving up."],
+ "t-failure":["❌","How often today's crowd moves went the wrong way, across 49 pairs."],
+ "t-failure-history":["📉","The failure rate day by day, next to the market mood."],
+ "t-hourly":["🕐","Today's failure rate against the usual rate for the same hour."],
+ "t-mood":["🧭","The market's mood on a 0–6 ladder, from fear to euphoria, plus the VIX."],
+ "t-score-study":["📈","Does the crowd really move against the technicals? This week's evidence."],
+ "t-yields":["🏦","The US bond curve, and what it hints about risk appetite and the dollar."],
+ "t-rsi":["📐","Pairs where the crowd and price are both stretched."],
+ "t-breakeven":["🐂","Where the average long and short got in, and how often price returns to the winning minority's level."],
+ "t-pair-top":["🎯","One page per market: the score, a ladder of key levels around price, and crowd vs price."],
+ "t-pair-bottom":["🎯","The 14 checks behind the score, and smart money (COT) against retail."],
+ "t-backend":["🔧","The engine room that keeps everything running. You never need to open these."]};
+const GNAME={"s-start":"Start here","s-scores":"Scores","s-signals":"Signal engine","s-crowd":"Crowd positioning","s-failure":"Failure rate","s-mood":"Mood & big picture","s-breakeven":"Breakevens","s-pairs":"Pair pages","s-backend":"Back-end"};
+const stripEmo=t=>t.replace(/^[\p{Extended_Pictographic}️‍\s]+/u,"");
+function toDeck(box){
+  box.classList.add("deck");
+  box.querySelectorAll("article.tab").forEach(a=>{
+    const id=a.id, [emo,tz]=TEASE[id]||["📄",""], title=stripEmo(a.querySelector("h3").textContent);
+    const f={}; a.querySelectorAll("dl>div").forEach(d=>f[d.querySelector("dt").textContent.trim()]=d.querySelector("dd").innerHTML);
+    const c=document.createElement("div"); c.className="flip"; c.id=id; c.tabIndex=0; c.setAttribute("role","button"); c.setAttribute("aria-pressed","false");
+    c.innerHTML=`<div class="in"><div class="face front"><span class="emo">${emo}</span><h3>${title}</h3><p class="tz">${tz||f["What it shows"]||""}</p><span class="hint">↻ Tap to see how to read it</span></div>
+      <div class="face back"><span class="lab">How to read it</span><p class="bt">${f["How to read it"]||f["What it shows"]||""}</p>${f["Common mistake"]?`<span class="lab warn">Watch out</span><p class="bt">${f["Common mistake"]}</p>`:""}<span class="hint">↻ Tap to flip back</span></div></div>`;
+    a.replaceWith(c);
+  });
+}
+function flip(c,on){c.classList.toggle("on",on);c.setAttribute("aria-pressed",on?"true":"false");if(on)track("sheet-faq-flip-"+c.id);}
+document.addEventListener("click",e=>{const c=e.target.closest(".flip");if(c&&!e.target.closest("a"))flip(c,!c.classList.contains("on"))});
+document.addEventListener("keydown",e=>{const c=e.target.closest&&e.target.closest(".flip");if(c&&(e.key==="Enter"||e.key===" ")){e.preventDefault();flip(c,!c.classList.contains("on"))}});
+document.querySelectorAll("#bubbles .tabs").forEach(toDeck);
+// group chips in the reference
+const tabsSec=document.getElementById("tabs"), groups=[];
+tabsSec.querySelectorAll(".grp").forEach(g=>{const box=g.nextElementSibling; if(box&&box.classList.contains("tabs")){toDeck(box);groups.push({g,box,name:GNAME[g.id]||g.textContent,n:box.children.length});} else {g.hidden=true; if(box) box.hidden=true;}});
+const chips=document.createElement("div"); chips.className="chips"; chips.setAttribute("role","group"); chips.setAttribute("aria-label","Tab groups");
+chips.innerHTML=groups.map((x,i)=>`<button type="button" data-g="${i}">${x.name}<span>${x.n}</span></button>`).join("");
+tabsSec.querySelector("p.muted").after(chips);
+const nextBtn=document.createElement("button"); nextBtn.type="button"; nextBtn.className="btn gnext";
+let cur=0;
+function showGroup(i,scroll){cur=i;groups.forEach((x,j)=>{x.g.hidden=j!==i;x.box.hidden=j!==i});chips.querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-pressed",j===i?"true":"false"));
+  const nx=groups[i+1]; nextBtn.textContent=nx?`Next group: ${nx.name} →`:"Back to the first group ↺"; groups[i].box.after(nextBtn);
+  if(scroll) chips.scrollIntoView({behavior:"smooth",block:"start"});}
+chips.addEventListener("click",e=>{const b=e.target.closest("button");if(b){showGroup(+b.dataset.g);track("sheet-faq-group-"+b.dataset.g)}});
+nextBtn.addEventListener("click",()=>showGroup((cur+1)%groups.length,true));
+showGroup(0);
+// links straight to a tab (e.g. from an answer above): open its group and flip the card
+function openCard(){const id=location.hash.slice(1), el=id&&document.getElementById(id); if(!el) return;
+  const gi=groups.findIndex(x=>x.box.contains(el)||x.g===el); if(gi>=0) showGroup(gi);
+  if(el.classList.contains("grp")) setTimeout(()=>chips.scrollIntoView({behavior:"smooth",block:"start"}),50);
+  if(el.classList.contains("flip")){flip(el,true);setTimeout(()=>el.scrollIntoView({behavior:"smooth",block:"center"}),50);}}
+window.addEventListener("hashchange",openCard); openCard();
 
 drawEx(); drawDay();
 let rz; window.addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{drawEx();drawDay()},150)});
