@@ -92,6 +92,9 @@
 .corner .next{margin-top:10px;font-size:17px}
 .corner .next b{color:var(--accent)}
 [hidden]{display:none!important}
+.bico{display:inline-block;position:relative;width:.95em;height:.95em;border-radius:50%;vertical-align:-.12em;background:radial-gradient(circle at 34% 30%,#fff 0 10%,#cfe9ff 12% 24%,#6cb6ee 62%,#2f6fb0 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.bico:after{content:"";position:absolute;width:.42em;height:.42em;right:-.28em;top:-.18em;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff 0 12%,#cfe9ff 14% 28%,#6cb6ee 70%,#2f6fb0 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.toc a .bico,h2 .bico,h3 .bico{margin-right:.25em}
 .pace{margin-top:14px;font-size:18px;color:var(--muted);max-width:44em}
 .pace b{color:var(--text)}
 details.more{margin-top:12px}
@@ -157,7 +160,7 @@ details.more>summary:hover{border-color:var(--accent)}
     <p class="lead">Every tab in plain English: <b>what it shows</b>, where the data comes from, <b>how to read it</b>, and the mistake people usually make. Then the questions new users ask most, and the <b>QDB bubbles</b>, corner by corner.</p>
     <p class="pace">☕ <b>No need to read it all.</b> Start with <a href="#questions">the questions</a> and <a href="#bubbles">the bubbles</a>. The tab reference further down is there for later, one small group at a time.</p>
     <nav class="toc" aria-label="On this page">
-      <a href="#questions">Most common questions</a><a href="#bubbles">🫧 The bubbles + diagram</a><a href="#bubble-day">▶️ A day of bubbles</a><a href="#tabs">Every tab</a><a href="#s-scores">Scores</a><a href="#s-signals">Signal engine</a><a href="#s-crowd">Crowd positioning</a><a href="#s-failure">Failure rate</a><a href="#s-mood">Mood</a><a href="#s-pairs">Pair tabs</a>
+      <a href="#questions">Most common questions</a><a href="#bubbles"><i class="bico" aria-hidden="true"></i> The bubbles + diagram</a><a href="#bubble-day">▶️ A day of bubbles</a><a href="#tabs">Every tab</a><a href="#s-scores">Scores</a><a href="#s-signals">Signal engine</a><a href="#s-crowd">Crowd positioning</a><a href="#s-failure">Failure rate</a><a href="#s-mood">Mood</a><a href="#s-pairs">Pair tabs</a>
     </nav>
     <div class="idea"><b>The one idea behind everything:</b> most retail traders lose money, so the sheet treats the crowd as a <b>contrarian</b> indicator. Crowd mostly <b>long</b> = bearish read. Crowd mostly <b>short</b> = bullish read. Nearly every tab measures what the crowd is doing, and whether price is punishing them.</div>
   </header>
@@ -175,7 +178,7 @@ details.more>summary:hover{border-color:var(--accent)}
 
     <details class="qa" id="q-morning"><summary>4. Why is the failure rate so low in the morning?</summary><div class="a"><p>It <b>resets each day</b> and builds up through the session. 35% at 02:00 can be above normal, while 55% at 18:00 is below. Always compare it with the <b>usual rate for that hour</b>, which is exactly what Signal House's gate does. See <a href="#t-hourly">Average Failure Rate vs Today</a>.</p><a class="lnk" href="#q-morning">🔗 link to this answer</a></div></details>
 
-    <details class="qa" id="q-bubbles"><summary>5. What do bubble colours, sizes and positions mean?</summary><div class="a"><p>Each bubble is a <b>currency</b>, not a pair. <b>Up/down</b> = how long the crowd is. <b>Left/right</b> = whether they're buying or selling it. <b>Size</b> = how well the currency's price has done. There's a full section with a diagram: <a href="#bubbles">🫧 the bubbles</a>.</p><a class="lnk" href="#q-bubbles">🔗 link to this answer</a></div></details>
+    <details class="qa" id="q-bubbles"><summary>5. What do bubble colours, sizes and positions mean?</summary><div class="a"><p>Each bubble is a <b>currency</b>, not a pair. <b>Up/down</b> = how long the crowd is. <b>Left/right</b> = whether they're buying or selling it. <b>Size</b> = how well the currency's price has done. There's a full section with a diagram: <a href="#bubbles"><i class="bico" aria-hidden="true"></i> the bubbles</a>.</p><a class="lnk" href="#q-bubbles">🔗 link to this answer</a></div></details>
 
     <details class="qa" id="q-shrink"><summary>6a. Why did a bubble SHRINK?</summary><div class="a"><p>Its currency's price performance <b>weakened</b> compared with the other currencies. This often happens while the crowd is <b>buying</b> it: the bubble drifts right and up (crowd adding longs) and gets smaller as price fails to follow. A small bubble in the top-right = the crowd piling into a currency that's performing poorly.</p><a class="lnk" href="#q-shrink">🔗 link to this answer</a></div></details>
 
@@ -202,7 +205,7 @@ details.more>summary:hover{border-color:var(--accent)}
 
   <!-- ===================== BUBBLES ===================== -->
   <section class="sec" id="bubbles">
-    <h2>🫧 The QDB bubbles</h2>
+    <h2><i class="bico" aria-hidden="true"></i> The QDB bubbles</h2>
     <p>The bubbles take the most explaining, so they get their own section. Learn three things and the chart reads itself.</p>
     <div class="remind">
       <div class="card"><b>⬆️⬇️ Up / down</b><p>How long the crowd is. <b>Top = 100% long</b>, bottom = 0% long (all short).</p></div>
@@ -275,12 +278,12 @@ details.more>summary:hover{border-color:var(--accent)}
 
     <h3 style="margin-top:28px">The bubble tabs</h3>
     <div class="tabs">
-      <article class="tab" id="t-daily-weekly"><h3>🫧 Daily Bubbles · 🫧 Weekly Bubbles</h3><dl>
+      <article class="tab" id="t-daily-weekly"><h3><i class="bico" aria-hidden="true"></i> Daily Bubbles · <i class="bico" aria-hidden="true"></i> Weekly Bubbles</h3><dl>
         <div><dt>What it shows</dt><dd>Every currency as a bubble, placed by crowd % long (up/down) and the shift since the day or week began (left/right), sized by price performance.</dd></div>
         <div><dt>Data</dt><dd>myfxbook positioning (live) and 30-minute snapshots, with price performance from the failure-rate tab.</dd></div>
         <div><dt>How to read it</dt><dd>Top-right (long and still buying) is the bearish corner. Bottom-left (short and still selling) is the bullish corner. The other corners are mixed.</dd></div>
         <div class="miss"><dt>Common mistake</dt><dd>Reading the Daily view early in the day. Bubbles start near the centre after the open and spread out as the session goes on.</dd></div></dl></article>
-      <article class="tab" id="t-trails"><h3>🫧 Bubble Trails</h3><dl>
+      <article class="tab" id="t-trails"><h3><i class="bico" aria-hidden="true"></i> Bubble Trails</h3><dl>
         <div><dt>What it shows</dt><dd>The journey, not just the position. Grey dot = where the currency started, small dots = earlier snapshots (bigger = more recent), big labelled bubble = now.</dd></div>
         <div><dt>Data</dt><dd>30-minute snapshots plus the live values.</dd></div>
         <div><dt>How to read it</dt><dd>A long trail = the crowd moved a lot. A trail heading toward an edge = positioning getting more extreme. When the market is closed it shows Friday's session and says so.</dd></div>
@@ -403,7 +406,7 @@ details.more>summary:hover{border-color:var(--accent)}
         <div class="miss"><dt>Common mistake</dt><dd>Reading rising open interest as automatically bullish. It depends which side is adding.</dd></div></dl></article>
     </div>
 
-    <p class="grp" id="s-bubbles">5 · 🫧 The bubbles</p>
+    <p class="grp" id="s-bubbles">5 · <i class="bico" aria-hidden="true"></i> The bubbles</p>
     <p>They have their own section above, with a diagram: <a href="#bubbles">jump to the bubbles</a>.</p>
 
     <p class="grp" id="s-failure">6 · Is the crowd being punished? The failure rate</p>
@@ -606,8 +609,8 @@ if(!calm&&"IntersectionObserver" in window){const io=new IntersectionObserver(es
 
 /* ===== flip-card tab reference, one group at a time ===== */
 const TEASE={
- "t-daily-weekly":["🫧","Every currency as a bubble: how long the crowd is, what it's done since the open, and price strength."],
- "t-trails":["🫧","The journey, not just the position: where each currency started and the path it took."],
+ "t-daily-weekly":["BUB","Every currency as a bubble: how long the crowd is, what it's done since the open, and price strength."],
+ "t-trails":["BUB","The journey, not just the position: where each currency started and the path it took."],
  "t-bubble-guide":["📖","The map of the bubble chart: the four corners and the liquidity edges."],
  "t-top3":["🥇","The strongest and weakest bubbles paired into ranked ideas, plus a 48-hour crowd trend."],
  "t-disclaimer":["📄","The risk warning and a short trader's guide. Read it once."],
@@ -637,14 +640,14 @@ const TEASE={
  "t-pair-bottom":["🎯","The 14 checks behind the score, and smart money (COT) against retail."],
  "t-backend":["🔧","The engine room that keeps everything running. You never need to open these."]};
 const GNAME={"s-start":"Start here","s-scores":"Scores","s-signals":"Signal engine","s-crowd":"Crowd positioning","s-failure":"Failure rate","s-mood":"Mood & big picture","s-breakeven":"Breakevens","s-pairs":"Pair pages","s-backend":"Back-end"};
-const stripEmo=t=>t.replace(/^[\p{Extended_Pictographic}️‍\s]+/u,"");
+const stripEmo=t=>t.replace(/\s+/g," ").trim().replace(/^[\p{Extended_Pictographic}️‍\s]+/u,"");
 function toDeck(box){
   box.classList.add("deck");
   box.querySelectorAll("article.tab").forEach(a=>{
     const id=a.id, [emo,tz]=TEASE[id]||["📄",""], title=stripEmo(a.querySelector("h3").textContent);
     const f={}; a.querySelectorAll("dl>div").forEach(d=>f[d.querySelector("dt").textContent.trim()]=d.querySelector("dd").innerHTML);
     const c=document.createElement("div"); c.className="flip"; c.id=id; c.tabIndex=0; c.setAttribute("role","button"); c.setAttribute("aria-pressed","false");
-    c.innerHTML=`<div class="in"><div class="face front"><span class="emo">${emo}</span><h3>${title}</h3><p class="tz">${tz||f["What it shows"]||""}</p><span class="hint">↻ Tap to see how to read it</span></div>
+    c.innerHTML=`<div class="in"><div class="face front"><span class="emo">${emo==="BUB"?'<i class="bico" aria-hidden="true"></i>':emo}</span><h3>${title}</h3><p class="tz">${tz||f["What it shows"]||""}</p><span class="hint">↻ Tap to see how to read it</span></div>
       <div class="face back"><span class="lab">How to read it</span><p class="bt">${f["How to read it"]||f["What it shows"]||""}</p>${f["Common mistake"]?`<span class="lab warn">Watch out</span><p class="bt">${f["Common mistake"]}</p>`:""}<span class="hint">↻ Tap to flip back</span></div></div>`;
     a.replaceWith(c);
   });
