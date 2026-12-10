@@ -46,8 +46,6 @@
 .qa[open] summary:after{content:"–"}
 .qa .a{padding:0 18px 16px;font-size:17px;color:var(--muted)}
 .qa .a b{color:var(--text)}
-.qa .lnk{display:inline-block;margin-top:8px;font-size:14px;font-family:var(--mono);color:var(--dim);text-decoration:none}
-.qa .lnk:hover{color:var(--accent)}
 .qa:target{border-color:var(--accent)}
 .remind{margin-top:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 @media (max-width:760px){.remind{grid-template-columns:1fr}}
@@ -132,8 +130,6 @@ details.more>summary:hover{border-color:var(--accent)}
 .face .src{font-size:13px;color:var(--dim);font-family:var(--mono)}
 .gnext{margin-top:14px}
 @media (prefers-reduced-motion:reduce){.flip .in{transition:none}.steam{animation:none;opacity:.4}}
-.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--accent);color:#1a1205;font-weight:700;padding:10px 18px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
-.toast.on{opacity:1}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
@@ -168,39 +164,39 @@ details.more>summary:hover{border-color:var(--accent)}
   <!-- ===================== COMMON QUESTIONS ===================== -->
   <section class="sec" id="questions">
     <h2>The questions new users ask most</h2>
-    <p class="muted">Tap a question to open it. The 🔗 copies a direct link to that answer.</p>
+    <p class="muted">Tap a question to open it.</p>
 
-    <details class="qa" id="q-score"><summary>1. What's the QDB Score?</summary><div class="a"><p>A count of <b>14 yes/no checks</b> for each pair: pivots, crowd position and shift, breakevens, daily and weekly opens, and two COT checks. Each "Yes" adds a point, so higher means more of the bullish case is ticked. <b>7 is the middle</b>: 8+ leans bullish, 6 or less leans bearish. It's a count of boxes ticked, not a probability. See <a href="#t-scores">🏆 QDB Scores</a>.</p><a class="lnk" href="#q-score">🔗 link to this answer</a></div></details>
+    <details class="qa" id="q-score"><summary>1. What's the QDB Score?</summary><div class="a"><p>A count of <b>14 yes/no checks</b> for each pair: pivots, crowd position and shift, breakevens, daily and weekly opens, and two COT checks. Each "Yes" adds a point, so higher means more of the bullish case is ticked. <b>7 is the middle</b>: 8+ leans bullish, 6 or less leans bearish. It's a count of boxes ticked, not a probability. See <a href="#t-scores">🏆 QDB Scores</a>.</p></div></details>
 
-    <details class="qa" id="q-crowd-long"><summary>2. Why is "crowd long" bearish?</summary><div class="a"><p>The sheet assumes retail traders are usually on the wrong side, so it reads their positioning <b>in reverse</b>. A crowd that's mostly long is a bearish read, and mostly short is a bullish read.</p><a class="lnk" href="#q-crowd-long">🔗 link to this answer</a></div></details>
+    <details class="qa" id="q-crowd-long"><summary>2. Why is "crowd long" bearish?</summary><div class="a"><p>The sheet assumes retail traders are usually on the wrong side, so it reads their positioning <b>in reverse</b>. A crowd that's mostly long is a bearish read, and mostly short is a bullish read.</p></div></details>
 
-    <details class="qa" id="q-failure-rate"><summary>3. What's the failure rate?</summary><div class="a"><p>The share of pairs where <b>today's crowd shift went against today's price move</b>. Higher means the crowd is being wrong more often today, so contrarian conditions are stronger. "Failure" doesn't mean they lost money: it means their change in positioning went the wrong way. See <a href="#t-failure">❌ MyFxBook Failure Rate</a>.</p><a class="lnk" href="#q-failure-rate">🔗 link to this answer</a></div></details>
+    <details class="qa" id="q-failure-rate"><summary>3. What's the failure rate?</summary><div class="a"><p>The share of pairs where <b>today's crowd shift went against today's price move</b>. Higher means the crowd is being wrong more often today, so contrarian conditions are stronger. "Failure" doesn't mean they lost money: it means their change in positioning went the wrong way. See <a href="#t-failure">❌ MyFxBook Failure Rate</a>.</p></div></details>
 
-    <details class="qa" id="q-morning"><summary>4. Why is the failure rate so low in the morning?</summary><div class="a"><p>It <b>resets each day</b> and builds up through the session. 35% at 02:00 can be above normal, while 55% at 18:00 is below. Always compare it with the <b>usual rate for that hour</b>, which is exactly what Signal House's gate does. See <a href="#t-hourly">Average Failure Rate vs Today</a>.</p><a class="lnk" href="#q-morning">🔗 link to this answer</a></div></details>
+    <details class="qa" id="q-morning"><summary>4. Why is the failure rate so low in the morning?</summary><div class="a"><p>It <b>resets each day</b> and builds up through the session. 35% at 02:00 can be above normal, while 55% at 18:00 is below. Always compare it with the <b>usual rate for that hour</b>, which is exactly what Signal House's gate does. See <a href="#t-hourly">Average Failure Rate vs Today</a>.</p></div></details>
 
-    <details class="qa" id="q-bubbles"><summary>5. What do bubble colours, sizes and positions mean?</summary><div class="a"><p>Each bubble is a <b>currency</b>, not a pair. <b>Up/down</b> = how long the crowd is. <b>Left/right</b> = whether they're buying or selling it. <b>Size</b> = how well the currency's price has done. There's a full section with a diagram: <a href="#bubbles"><i class="bico" aria-hidden="true"></i> the bubbles</a>.</p><a class="lnk" href="#q-bubbles">🔗 link to this answer</a></div></details>
+    <details class="qa" id="q-bubbles"><summary>5. What do bubble colours, sizes and positions mean?</summary><div class="a"><p>Each bubble is a <b>currency</b>, not a pair. <b>Up/down</b> = how long the crowd is. <b>Left/right</b> = whether they're buying or selling it. <b>Size</b> = how well the currency's price has done. There's a full section with a diagram: <a href="#bubbles"><i class="bico" aria-hidden="true"></i> the bubbles</a>.</p></div></details>
 
-    <details class="qa" id="q-shrink"><summary>6a. Why did a bubble SHRINK?</summary><div class="a"><p>Its currency's price performance <b>weakened</b> compared with the other currencies. This often happens while the crowd is <b>buying</b> it: the bubble drifts right and up (crowd adding longs) and gets smaller as price fails to follow. A small bubble in the top-right = the crowd piling into a currency that's performing poorly.</p><a class="lnk" href="#q-shrink">🔗 link to this answer</a></div></details>
+    <details class="qa" id="q-shrink"><summary>6a. Why did a bubble SHRINK?</summary><div class="a"><p>Its currency's price performance <b>weakened</b> compared with the other currencies. This often happens while the crowd is <b>buying</b> it: the bubble drifts right and up (crowd adding longs) and gets smaller as price fails to follow. A small bubble in the top-right = the crowd piling into a currency that's performing poorly.</p></div></details>
 
-    <details class="qa" id="q-grow"><summary>6b. Why did a bubble GROW?</summary><div class="a"><p>Its currency's price performance <b>strengthened</b> compared with the other currencies. This often happens while the crowd is <b>selling</b> it: the bubble drifts left and down (crowd adding shorts) and gets bigger as price rises against them. A big bubble in the bottom-left = the crowd selling a currency that's performing well.</p><p><b>Exception:</b> a big bubble in the <b>top-right</b> means the crowd is long and winning. The contrarian edge is weak there.</p><a class="lnk" href="#q-grow">🔗 link to this answer</a></div></details>
+    <details class="qa" id="q-grow"><summary>6b. Why did a bubble GROW?</summary><div class="a"><p>Its currency's price performance <b>strengthened</b> compared with the other currencies. This often happens while the crowd is <b>selling</b> it: the bubble drifts left and down (crowd adding shorts) and gets bigger as price rises against them. A big bubble in the bottom-left = the crowd selling a currency that's performing well.</p><p><b>Exception:</b> a big bubble in the <b>top-right</b> means the crowd is long and winning. The contrarian edge is weak there.</p></div></details>
 
-    <details class="qa" id="q-breakeven"><summary>7. What's a breakeven, and why does the minority matter?</summary><div class="a"><p>A breakeven is the <b>average entry price of one side</b>: all the longs, or all the shorts. The sheet tracks how often price returns to a <b>winning minority's</b> breakeven. See <a href="#t-breakeven">🐂🐻 Breakeven Board</a>.</p><a class="lnk" href="#q-breakeven">🔗 link to this answer</a></div></details>
+    <details class="qa" id="q-breakeven"><summary>7. What's a breakeven, and why does the minority matter?</summary><div class="a"><p>A breakeven is the <b>average entry price of one side</b>: all the longs, or all the shorts. The sheet tracks how often price returns to a <b>winning minority's</b> breakeven. See <a href="#t-breakeven">🐂🐻 Breakeven Board</a>.</p></div></details>
 
-    <details class="qa" id="q-cot"><summary>8. What's COT?</summary><div class="a"><p>The US regulator's (CFTC) weekly report of large speculators' futures positions. The sheet treats it as <b>"smart money"</b> next to retail. It reflects <b>last Tuesday's</b> positions, released on Fridays, so use it as a weekly backdrop, not a live feed.</p><a class="lnk" href="#q-cot">🔗 link to this answer</a></div></details>
+    <details class="qa" id="q-cot"><summary>8. What's COT?</summary><div class="a"><p>The US regulator's (CFTC) weekly report of large speculators' futures positions. The sheet treats it as <b>"smart money"</b> next to retail. It reflects <b>last Tuesday's</b> positions, released on Fridays, so use it as a weekly backdrop, not a live feed.</p></div></details>
 
-    <details class="qa" id="q-signal-house"><summary>9. Why is a pair in Signal House's BUY column but not sent to MT5?</summary><div class="a"><p>To reach MT5 it must <b>pass every gate</b>, have enough rooms agreeing, and have <b>no room saying the opposite</b>. Amber names have a conflict and are never sent. Only the MT5 slots (K14:L16) feed MT5. See <a href="#t-signal-house">🏠 Signal House</a>.</p><a class="lnk" href="#q-signal-house">🔗 link to this answer</a></div></details>
+    <details class="qa" id="q-signal-house"><summary>9. Why is a pair in Signal House's BUY column but not sent to MT5?</summary><div class="a"><p>To reach MT5 it must <b>pass every gate</b>, have enough rooms agreeing, and have <b>no room saying the opposite</b>. Amber names have a conflict and are never sent. Only the MT5 slots (K14:L16) feed MT5. See <a href="#t-signal-house">🏠 Signal House</a>.</p></div></details>
 
-    <details class="qa" id="q-mood"><summary>10. What are mood levels?</summary><div class="a"><p>A <b>0–6 risk-appetite ladder</b>, from Capitulation to Dominance, built from stock indices, the VIX and bond yields. Mood is context, not a trigger. See <a href="#t-mood">🧭 Risk Calculation</a>.</p><a class="lnk" href="#q-mood">🔗 link to this answer</a></div></details>
+    <details class="qa" id="q-mood"><summary>10. What are mood levels?</summary><div class="a"><p>A <b>0–6 risk-appetite ladder</b>, from Capitulation to Dominance, built from stock indices, the VIX and bond yields. Mood is context, not a trigger. See <a href="#t-mood">🧭 Risk Calculation</a>.</p></div></details>
 
-    <details class="qa" id="q-brokers"><summary>11. Why do myfxbook and IG show different numbers?</summary><div class="a"><p>They're <b>different brokers with different clients</b>. "Agree" only checks that both lean the same way (both net long or both net short). A huge gap often just means one broker's data is thin.</p><a class="lnk" href="#q-brokers">🔗 link to this answer</a></div></details>
+    <details class="qa" id="q-brokers"><summary>11. Why do myfxbook and IG show different numbers?</summary><div class="a"><p>They're <b>different brokers with different clients</b>. "Agree" only checks that both lean the same way (both net long or both net short). A huge gap often just means one broker's data is thin.</p></div></details>
 
-    <details class="qa" id="q-ssi-line"><summary>12. Why does the SSI chart line differ from the header number?</summary><div class="a"><p>The chart <b>shifts SSI by 1 toward zero</b> to remove the jump at 50/50, so a balanced crowd sits on the zero line. The header shows the <b>raw</b> value.</p><a class="lnk" href="#q-ssi-line">🔗 link to this answer</a></div></details>
+    <details class="qa" id="q-ssi-line"><summary>12. Why does the SSI chart line differ from the header number?</summary><div class="a"><p>The chart <b>shifts SSI by 1 toward zero</b> to remove the jump at 50/50, so a balanced crowd sits on the zero line. The header shows the <b>raw</b> value.</p></div></details>
 
-    <details class="qa" id="q-fresh"><summary>13. How fresh is the data?</summary><div class="a"><p>Most feeds update every <b>15–60 minutes</b>. Google Finance prices can lag about <b>20 minutes</b>. COT is <b>weekly</b>. The 🩺 System Status tab says whether the feeds are healthy.</p><a class="lnk" href="#q-fresh">🔗 link to this answer</a></div></details>
+    <details class="qa" id="q-fresh"><summary>13. How fresh is the data?</summary><div class="a"><p>Most feeds update every <b>15–60 minutes</b>. Google Finance prices can lag about <b>20 minutes</b>. COT is <b>weekly</b>. The 🩺 System Status tab says whether the feeds are healthy.</p></div></details>
 
-    <details class="qa" id="q-edit"><summary>14. Can I edit the sheet?</summary><div class="a"><p><b>No.</b> Subscribers have <b>view-only</b> access, so nothing you do can change or break the sheet. It all updates automatically.</p><a class="lnk" href="#q-edit">🔗 link to this answer</a></div></details>
+    <details class="qa" id="q-edit"><summary>14. Can I edit the sheet?</summary><div class="a"><p><b>No.</b> Subscribers have <b>view-only</b> access, so nothing you do can change or break the sheet. It all updates automatically.</p></div></details>
 
-    <details class="qa" id="q-signal"><summary>15. Is any of this a trading signal I should follow?</summary><div class="a"><p><b>No.</b> It's a research tool describing crowd positioning and how past setups behaved. Never trade sentiment on its own: use it with your own technical and fundamental analysis and strict risk management. Every trading decision, and its risk, is yours.</p><a class="lnk" href="#q-signal">🔗 link to this answer</a></div></details>
+    <details class="qa" id="q-signal"><summary>15. Is any of this a trading signal I should follow?</summary><div class="a"><p><b>No.</b> It's a research tool describing crowd positioning and how past setups behaved. Never trade sentiment on its own: use it with your own technical and fundamental analysis and strict risk management. Every trading decision, and its risk, is yours.</p></div></details>
   </section>
 
   <!-- ===================== BUBBLES ===================== -->
@@ -492,7 +488,6 @@ details.more>summary:hover{border-color:var(--accent)}
 
   <p class="foot">Educational only, not financial advice. This page describes what each part of the QDB Sheet shows; it doesn't tell you what to trade. The bubble diagram uses example values, not live data. Trading on margin carries a high level of risk. <a href="../">All guides</a> · <a href="../../">QDB Trading Desk</a></p>
 </main>
-<div class="toast" id="toast">Link copied</div>
 
 <script>
 const track=n=>{try{window.goatcounter&&goatcounter.count&&goatcounter.count({path:n,title:n,event:true})}catch(e){}};
@@ -500,13 +495,6 @@ const track=n=>{try{window.goatcounter&&goatcounter.count&&goatcounter.count({pa
 function openHash(){const el=location.hash&&document.getElementById(location.hash.slice(1));if(el&&el.tagName==="DETAILS")el.open=true;}
 window.addEventListener("hashchange",openHash);openHash();
 document.querySelectorAll("details.qa").forEach(d=>d.addEventListener("toggle",()=>{if(d.open)track("sheet-faq-"+d.id)}));
-/* 🔗 copy a direct link */
-const toast=document.getElementById("toast");
-document.querySelectorAll(".qa .lnk").forEach(a=>a.addEventListener("click",e=>{
-  e.preventDefault();const url=location.origin+location.pathname+a.getAttribute("href");
-  history.replaceState(null,"",a.getAttribute("href"));
-  try{navigator.clipboard.writeText(url).then(()=>{toast.classList.add("on");setTimeout(()=>toast.classList.remove("on"),1400)})}catch(err){}
-}));
 /* ===== bubble charts: drawn to fit the screen (wide on desktop, taller on mobile) ===== */
 const X0=-12,X1=12;
 function geo(el){
