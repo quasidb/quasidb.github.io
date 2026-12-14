@@ -4,8 +4,10 @@
      1. the QDB Score leans clearly one way,
      2. the retail crowd sits on the other side (contrarian read),
      3. price is at, or close to, a strong weekly/monthly level (or a Daily Bollinger
-        Band) on the side that suits the trade: resistance above for sells, support
-        below for buys.
+        Band) of the kind that suits the trade: resistance (R levels, BB upper) for
+        sells, support (S levels, BB lower) for buys. Pivots and the weekly open work
+        either way. Never a buy at the upper band or a sell at the lower band: that
+        is buying (or selling) an already stretched move.
    Sentiment on its own is never a trade, so no level = no setup.
    Used by /setups/ and the homepage band. Exposes window.QDBSetups.scan(). */
 (function(){
@@ -36,6 +38,13 @@ var RULE = {
 // Strong levels only: monthly/weekly pivots, weekly open, daily Bollinger Bands.
 // Daily pivots and the previous day's high/low are too minor to hang a trade on.
 var STRONG = /^(Monthly (R\d|S\d|Pivot)|Weekly (R\d|S\d|Pivot|Open)|Daily BB (upper|lower))$/;
+// What a level is: R levels and the upper band are resistance, S levels and the lower
+// band are support. Pivots and the weekly open can act as either.
+function role(name){
+  if (/ R\d$|BB upper$/.test(name)) return 'res';
+  if (/ S\d$|BB lower$/.test(name)) return 'sup';
+  return 'both';
+}
 
 function T(s){ return String(s == null ? '' : s).trim(); }
 function num(s){ var m = String(s == null ? '' : s).replace(/,/g,'').match(/[-+]?\d*\.?\d+/); return m ? parseFloat(m[0]) : NaN; }
@@ -105,10 +114,21 @@ function judge(d){
   if (ratio <= RULE.bearMax && d.longPct >= need) dir = 'sell';
   else if (ratio >= RULE.bullMin && 100 - d.longPct >= need) dir = 'buy';
   if (!dir) return null;
-  // nearest strong level on the side that suits the trade (dist is level minus price)
-  var best = null;
+  // No buy at (or above) the upper band, no sell at (or below) the lower band: price is stretched there.
+  var stretched = d.ladder.some(function(l){
+    if (l.here || isNaN(l.dist)) return false;
+    if (dir === 'buy' && l.name === 'Daily BB upper') return l.dist <= RULE.atLevel * d.adr;
+    if (dir === 'sell' && l.name === 'Daily BB lower') return l.dist >= -RULE.atLevel * d.adr;
+    return false;
+  });
+  if (stretched) return null;
+  // nearest strong level of the right kind (support for a buy, resistance for a sell)
+  // on the side that suits the trade (dist is level minus price)
+  var want = dir === 'sell' ? 'res' : 'sup', best = null;
   d.ladder.forEach(function(l){
     if (l.here || isNaN(l.dist) || !STRONG.test(l.name)) return;
+    var r = role(l.name);
+    if (r !== 'both' && r !== want) return;
     var away = dir === 'sell' ? l.dist : -l.dist;          // positive = still to come
     if (away < -RULE.through * d.adr || away > RULE.near * d.adr) return;
     var c = {name: l.name, price: l.price, dist: l.dist, away: away};
@@ -171,5 +191,5 @@ function status(d){
   return {cls: 'near', txt: '👀 Approaching the level'};
 }
 
-window.QDBSetups = {scan: scan, reasons: reasons, status: status, esc: esc, fmtDist: fmtDist, total: ALL.length, RULE: RULE, _judge: judge, _extract: extract, _parseCSV: parseCSV};
+window.QDBSetups = {scan: scan, reasons: reasons, status: status, esc: esc, fmtDist: fmtDist, total: ALL.length, RULE: RULE, _judge: judge, _role: role, _extract: extract, _parseCSV: parseCSV};
 })();
