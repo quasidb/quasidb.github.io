@@ -1,85 +1,85 @@
 {
- "updated": "2026-12-12T08:19Z",
+ "updated": "2026-12-15T12:53Z",
  "puzzle": {
-  "n": 22,
-  "date": "2026-12-12",
-  "from": "2026-12-11",
-  "to": "2026-12-12",
-  "from_rates": "2026-12-10",
-  "to_rates": "2026-12-11",
+  "n": 23,
+  "date": "2026-12-15",
+  "from": "2026-12-12",
+  "to": "2026-12-15",
+  "from_rates": "2026-12-11",
+  "to_rates": "2026-12-14",
   "rounds": [
    {
-    "sym": "EURUSD",
-    "long": 80.0,
-    "score": 2,
-    "p0": 1.0855,
-    "p1": 1.082,
-    "move": -0.32
+    "sym": "AUDNZD",
+    "long": 39.0,
+    "score": 6,
+    "p0": 1.21158,
+    "p1": 1.20865,
+    "move": -0.24
+   },
+   {
+    "sym": "USDCAD",
+    "long": 22.0,
+    "score": 11,
+    "p0": 1.43475,
+    "p1": 1.44198,
+    "move": 0.5
+   },
+   {
+    "sym": "GBPUSD",
+    "long": 77.0,
+    "score": 3,
+    "p0": 1.29573,
+    "p1": 1.28732,
+    "move": -0.65
+   },
+   {
+    "sym": "USDJPY",
+    "long": 30.0,
+    "score": 9,
+    "p0": 161.201,
+    "p1": 161.865,
+    "move": 0.41
    },
    {
     "sym": "AUDJPY",
-    "long": 79.0,
+    "long": 77.0,
     "score": 3,
-    "p0": 106.139,
-    "p1": 105.32,
-    "move": -0.77
-   },
-   {
-    "sym": "AUDNZD",
-    "long": 40.0,
-    "score": 6,
-    "p0": 1.21721,
-    "p1": 1.21158,
-    "move": -0.46
-   },
-   {
-    "sym": "EURAUD",
-    "long": 32.0,
-    "score": 13,
-    "p0": 1.6486,
-    "p1": 1.6561,
-    "move": 0.45
-   },
-   {
-    "sym": "AUDUSD",
-    "long": 87.0,
-    "score": 1,
-    "p0": 0.65844,
-    "p1": 0.65334,
-    "move": -0.77
+    "p0": 105.32,
+    "p1": 104.969,
+    "move": -0.33
    }
   ]
  },
  "teaser": [
   {
    "sym": "AUDUSD",
-   "long": 86.0,
-   "score": 4
+   "long": 88.0,
+   "score": 1
   },
   {
-   "sym": "EURUSD",
-   "long": 80.0,
+   "sym": "USDCAD",
+   "long": 14.0,
+   "score": 13
+  },
+  {
+   "sym": "AUDJPY",
+   "long": 83.0,
    "score": 2
-  },
-  {
-   "sym": "EURCAD",
-   "long": 78.0,
-   "score": 6
   }
  ],
- "teaser_at": "2026-12-12T08:19Z",
+ "teaser_at": "2026-12-15T12:53Z",
  "forecast": {
-  "id": "2026-12-12",
-  "sym": "AUDJPY",
-  "long": 77.0,
-  "at": "2026-12-12T08:19Z"
+  "id": "2026-12-15",
+  "sym": "USDCAD",
+  "long": 14.0,
+  "at": "2026-12-15T12:53Z"
  },
  "forecast_result": {
-  "id": "2026-12-11",
-  "sym": "AUDUSD",
-  "from": 87.0,
-  "to": 86.0,
-  "answer": "less",
-  "at": "2026-12-12T08:19Z"
+  "id": "2026-12-12",
+  "sym": "AUDJPY",
+  "from": 77.0,
+  "to": 83.0,
+  "answer": "more",
+  "at": "2026-12-15T12:53Z"
  }
 }
