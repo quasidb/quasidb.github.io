@@ -1,78 +1,78 @@
 {
- "updated": "2026-12-16T07:44Z",
+ "updated": "2026-12-16T23:09Z",
  "puzzle": {
   "n": 24,
   "date": "2026-12-16",
   "from": "2026-12-15",
   "to": "2026-12-16",
   "from_rates": "2026-12-14",
-  "to_rates": "2026-12-15",
+  "to_rates": "2026-12-16",
   "rounds": [
    {
     "sym": "AUDUSD",
     "long": 88.0,
     "score": 1,
     "p0": 0.6485,
-    "p1": 0.6442,
-    "move": -0.66
+    "p1": 0.64008,
+    "move": -1.3
    },
    {
     "sym": "AUDCAD",
     "long": 77.0,
     "score": 3,
     "p0": 0.93511,
-    "p1": 0.92972,
-    "move": -0.58
+    "p1": 0.92454,
+    "move": -1.13
    },
    {
     "sym": "EURUSD",
     "long": 81.0,
     "score": 1,
     "p0": 1.0754,
-    "p1": 1.0733,
-    "move": -0.2
+    "p1": 1.0704,
+    "move": -0.46
    },
    {
     "sym": "GBPJPY",
     "long": 72.0,
     "score": 3,
     "p0": 208.372,
-    "p1": 207.827,
-    "move": -0.26
+    "p1": 206.735,
+    "move": -0.79
    },
    {
     "sym": "EURCAD",
     "long": 77.0,
     "score": 5,
     "p0": 1.5507,
-    "p1": 1.549,
-    "move": -0.11
+    "p1": 1.5461,
+    "move": -0.3
    }
   ]
  },
  "teaser": [
   {
    "sym": "AUDJPY",
-   "long": 88.0,
-   "score": 2
+   "long": 91.0,
+   "score": 3
   },
   {
    "sym": "AUDUSD",
-   "long": 88.0,
-   "score": 1
+   "long": 89.0,
+   "score": 2
   },
   {
    "sym": "USDCAD",
-   "long": 16.0,
-   "score": 13
+   "long": 18.0,
+   "score": 12
   }
  ],
- "teaser_at": "2026-12-16T07:44Z",
+ "teaser_at": "2026-12-16T23:09Z",
  "forecast": {
   "id": "2026-12-16",
   "sym": "EURJPY",
-  "long": 58.0,
-  "at": "2026-12-16T07:44Z"
+  "long": 62.0,
+  "at": "2026-12-16T23:09Z"
  },
  "forecast_result": {
   "id": "2026-12-15",
