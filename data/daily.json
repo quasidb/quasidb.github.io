@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T20:40Z",
+ "updated": "2026-12-18T20:40Z",
  "puzzle": {
   "n": 25,
   "date": "2026-12-17",
@@ -52,34 +52,34 @@
  },
  "teaser": [
   {
+   "sym": "EURCAD",
+   "long": 92.0,
+   "score": 3
+  },
+  {
    "sym": "AUDJPY",
-   "long": 90.0,
+   "long": 87.0,
    "score": 5
   },
   {
-   "sym": "EURCAD",
-   "long": 89.0,
-   "score": 6
-  },
-  {
    "sym": "AUDUSD",
-   "long": 87.0,
-   "score": 4
+   "long": 82.0,
+   "score": 5
   }
  ],
- "teaser_at": "2026-12-17T20:40Z",
+ "teaser_at": "2026-12-18T20:40Z",
  "forecast": {
-  "id": "2026-12-17",
-  "sym": "EURCAD",
-  "long": 89.0,
-  "at": "2026-12-17T20:40Z"
+  "id": "2026-12-18",
+  "sym": "AUDNZD",
+  "long": 38.0,
+  "at": "2026-12-18T20:40Z"
  },
  "forecast_result": {
-  "id": "2026-12-16",
-  "sym": "EURJPY",
-  "from": 62.0,
-  "to": 67.0,
+  "id": "2026-12-17",
+  "sym": "EURCAD",
+  "from": 89.0,
+  "to": 92.0,
   "answer": "more",
-  "at": "2026-12-17T20:40Z"
+  "at": "2026-12-18T20:40Z"
  }
 }
