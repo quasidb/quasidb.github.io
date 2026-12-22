@@ -1,0 +1,69 @@
+name: Publish "The trade after a loss" (4 Jan 2027, 8am UK)
+
+# One-off. The finished article waits on the branch draft-trade-after-a-loss.
+# GitHub often starts timed jobs hours late, so runs start early and wait until 08:00 (UK = UTC in January).
+# Later runs are backups: they do nothing once the article is live.
+# To cancel: delete this file. To publish early: Actions tab > this workflow > Run workflow.
+on:
+  schedule:
+    - cron: "15 2 4 1 *"
+    - cron: "15 4 4 1 *"
+    - cron: "15 6 4 1 *"
+    - cron: "10 8 4 1 *"
+    - cron: "10 10 4 1 *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-trade-after-a-loss
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 359
+    steps:
+      - name: Wait until 08:00 on 4 January 2027
+        if: github.event_name == 'schedule'
+        run: |
+          [ "$(date -u +%Y)" = "2027" ] || { echo "Wrong year, stopping."; exit 1; }
+          left=$(( $(date -u -d "2027-01-04 08:00:00" +%s) - $(date -u +%s) ))
+          if [ "$left" -gt 0 ]; then echo "Waiting $left seconds"; sleep "$left"; fi
+
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Publish
+        run: |
+          if [ -f psychology/trade-after-a-loss/index.html ]; then echo "Already live."; exit 0; fi
+          git config user.name "qdb-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout origin/draft-trade-after-a-loss -- psychology/trade-after-a-loss
+          python3 - <<'PY'
+          import datetime, re
+          # Swap the "Coming soon" card for the live card from the draft branch
+          import subprocess
+          draft = subprocess.check_output(["git", "show", "origin/draft-trade-after-a-loss:psychology/index.html"], text=True)
+          card = re.search(r'  \{slug:"trade-after-a-loss".*?"\}', draft, re.S).group(0)
+          p = "psychology/index.html"
+          s = open(p, encoding="utf-8").read()
+          s, n = re.subn(r'  \{title:"The trade after a loss".*?"\}', lambda m: card, s, flags=re.S)
+          assert n == 1, "Coming soon card not found"
+          open(p, "w", encoding="utf-8").write(s)
+          url = "https://quasidb.com/psychology/trade-after-a-loss/"
+          s = open("sitemap.xml", encoding="utf-8").read()
+          if url not in s:
+              s = s.replace("</urlset>", f"  <url><loc>{url}</loc><lastmod>{datetime.date.today()}</lastmod></url>\n</urlset>")
+              open("sitemap.xml", "w", encoding="utf-8").write(s)
+          PY
+          git add psychology sitemap.xml
+          git commit -m "Psychology: publish 'The trade after a loss'"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep $((i*5))
+          done
+          exit 1
