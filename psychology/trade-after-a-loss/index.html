@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The trade after a loss | QDB Trading Psychology</title>
+<meta name="description" content="Why the next trade after a stop-out is the dangerous one, how a run of 2% days on Gold got the better of me, and a simple rule that stops revenge trading before it starts.">
+<link rel="canonical" href="https://quasidb.com/psychology/trade-after-a-loss/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="QDB Trading Desk">
+<meta property="og:url" content="https://quasidb.com/psychology/trade-after-a-loss/">
+<meta property="og:title" content="The trade after a loss">
+<meta property="og:description" content="Why the next trade after a stop-out is the dangerous one, how a run of 2% days on Gold got the better of me, and a simple rule that stops revenge trading before it starts.">
+<meta property="og:image" content="https://quasidb.com/psychology/trade-after-a-loss/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The trade after a loss">
+<meta name="twitter:description" content="Why the next trade after a stop-out is the dangerous one, how a run of 2% days on Gold got the better of me, and a simple rule that stops revenge trading before it starts.">
+<meta name="twitter:image" content="https://quasidb.com/psychology/trade-after-a-loss/og.png">
+<meta name="theme-color" content="#0b0f17">
+<link rel="icon" href="../../logo.png">
+<script data-goatcounter="https://quasidb.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../guides/guides.css">
+<link rel="stylesheet" href="../psych.css">
+<style>
+.demo .btn[hidden]{display:none}
+.dstats .red b{color:#fca5a5} .dstats .pur b{color:#c4b5fd} .dstats .gld b{color:#f5b83d}
+.chk{display:grid;gap:10px;margin-top:14px}
+.chk label{display:flex;gap:14px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:18px;min-height:52px;cursor:pointer}
+.chk input{width:24px;height:24px;flex:none;accent-color:#a78bfa}
+.chk label:has(input:checked){border-color:#a78bfa;background:rgba(167,139,250,.16)}
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <a class="brand" href="../../?ref=psych-loss"><img src="../../logo.png" alt="">QDB Trading Desk</a>
+  <div class="navl"><a href="../../setups/">Setups</a><a href="../../results/">Results</a><a href="../../sentiment/">Sentiment</a><a href="../../analytics/">Analytics</a><a href="../../cot/">COT</a><a href="../../guides/">Guides</a><a href="../../psychology/" aria-current="page">Psychology</a><a href="../../games/">Games</a><a href="../../shop/">Shop</a><a href="../../trial/?ref=nav" style="color:#f5b83d;font-weight:600" data-goatcounter-click="nav-trial">Free trial</a></div>
+</div></nav>
+
+<main class="wrap">
+  <header class="hero">
+    <p class="kick">Trading psychology · about 5 minutes</p>
+    <h1>The trade <em>after a loss</em></h1>
+    <p class="lead">Getting stopped out isn't the dangerous part. If your size is right, it's a small, planned cost. The dangerous part is the <b>next</b> trade, the one you take because you're angry. I learned that on Gold, and it was expensive.</p>
+    <div class="byline"><img src="../../logo.png" alt=""><span><b>Dave</b> · QDB Trading Desk · trading since 2010</span></div>
+    <nav class="toc" aria-label="On this page">
+      <a href="#gold">How Gold got to me</a><a href="#choice">You've been stopped out twice</a><a href="#gap">The gap in my rule</a><a href="#rule">The rule</a><a href="#check">Is the elephant awake?</a>
+    </nav>
+  </header>
+
+  <section class="sec" id="gold">
+    <h2>How Gold got to me</h2>
+    <p>Many years ago I was trading Gold with large size, and it kept triggering my stop loss. It happened <b>two days in a row</b>, and I started getting angry. I took it personally.</p>
+    <p>If you've read <a href="../elephant-and-rider/?ref=psych-loss">The Elephant and the Rider</a>, you'll know what came next. The elephant took control, and I <b>doubled up</b>. In one click I'd broken two rules: I was revenge trading, and I'd ignored the percentage of my capital I allow myself to risk on a trade.</p>
+    <p>It was really costly. And the worst part is that the chart was telling me the answer the whole time. There was a <b>clear trend</b>, and I was trying to fight it with size.</p>
+  </section>
+
+  <section class="sec" id="choice">
+    <h2>You've been stopped out twice. Now what?</h2>
+    <p>Here's the same situation with made-up numbers. You've been selling into a rising market and lost 2% yesterday and 2% today. You're <b>sure</b> it has to turn. Choose what you do next.</p>
+    <div class="demo">
+      <div id="chart"></div>
+      <div class="dstats">
+        <div class="gld"><b id="sAcc"></b><span>account (started at $10,000)</span></div>
+        <div class="red"><b id="sDown"></b><span>lost so far</span></div>
+        <div class="pur"><b id="sNeed"></b><span>gain needed to get back to even</span></div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button type="button" class="btn" id="dbl">Double up</button>
+        <button type="button" class="btn primary" id="walk">Walk away</button>
+        <button type="button" class="btn" id="again" hidden>↻ Try again</button>
+      </div>
+      <div class="cap" aria-live="polite"><span class="sn" id="capN"></span><p id="capT"></p></div>
+    </div>
+    <p class="muted" style="font-size:15px">Made-up prices and position sizes, written to teach the idea. These aren't my Gold trades.</p>
+  </section>
+
+  <section class="sec" id="gap">
+    <h2>The gap in my rule</h2>
+    <p>I did have a rule. I normally stop for the day at a <b>2% loss</b>, and it's a good one, because it puts a limit on how bad any single day can get.</p>
+    <p>But I kept getting those 2% losses on <b>consecutive days</b>, and it was starting to irk me. The account could handle it. My head couldn't. My daily limit started fresh each morning, and <b>my mood didn't</b>. A 2% loss feels very different when it's the second one in two days.</p>
+    <div class="note gold"><h4>What the losses were telling me</h4><p>One stop-out can be bad luck. The same idea stopped out again and again is <b>information</b>. If you keep losing in the same direction, you're probably fighting a trend, and more size doesn't change the trend.</p></div>
+  </section>
+
+  <section class="sec" id="rule">
+    <h2>The rule that stops it before it starts</h2>
+    <p>You can't make this decision well when you're angry, so make it now, while you're calm.</p>
+    <div class="fixes">
+      <div class="fix"><div><b>Down 2% on the day? Done for the day</b><span>Close the platform. The market will be there tomorrow.</span></div></div>
+      <div class="fix"><div><b>Two of those days in a row? Take the next day off</b><span>This is the piece I was missing. The day off is for your head, not your account.</span></div></div>
+      <div class="fix"><div><b>Never add size after a loss</b><span>Your next trade is the <b>same size or smaller</b>. If you only want the trade because it's bigger, it's a revenge trade.</span></div></div>
+      <div class="fix"><div><b>Check the trend before you go back</b><span>Ask one question: would I take this trade if I'd never lost money on it? If the answer is no, leave it alone.</span></div></div>
+    </div>
+  </section>
+
+  <section class="sec" id="check">
+    <h2>Is the elephant awake?</h2>
+    <p>Before the next trade, tick anything that's true right now.</p>
+    <div class="demo">
+      <div class="chk" id="chk">
+        <label><input type="checkbox">I want to win back what I just lost</label>
+        <label><input type="checkbox">I'm thinking about a bigger size than normal</label>
+        <label><input type="checkbox">It feels like the market is doing this to me</label>
+        <label><input type="checkbox">I'm going back into the same trade that just stopped me out</label>
+      </div>
+      <div class="cap" aria-live="polite"><span class="sn" id="chkN"></span><p id="chkT"></p></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="honest">
+      <h2>A note from me</h2>
+      <p>It was a generally horrible experience, and I can smile about it now. Looking back, I wasn't beaten by Gold. I was beaten by the trade I took <b>after</b> Gold had already told me no.</p>
+      <p>I should have noticed I was getting angry and frustrated, and just walked away. That's the whole lesson. <b>The feeling is the signal.</b> When you notice it, you're finished for the day.</p>
+    </div>
+    <div class="note gold"><h4>The one rule</h4><p>Never trade sentiment on its own. Use it only together with technical and fundamental analysis, and with strict <b>risk management</b>.</p></div>
+  </section>
+
+  <section class="sec">
+    <h2>Keep reading</h2>
+    <div class="next">
+      <a href="../elephant-and-rider/?ref=psych-loss"><span>TRADING PSYCHOLOGY</span>The Elephant and the Rider: headlines, the herd and your emotions</a>
+      <a href="../afloat/?ref=psych-loss"><span>TRADING PSYCHOLOGY</span>Afloat or underwater: what following the plan does to your head</a>
+      <a href="../switch-strategies/?ref=psych-loss"><span>TRADING PSYCHOLOGY</span>It's easier to switch strategies than to change yourself</a>
+    </div>
+  </section>
+
+  <p class="foot">Educational only, not financial advice. The interactive example uses made-up prices and numbers, not real results. Trading on margin carries a high level of risk. <a href="../">Trading psychology</a> · <a href="../../guides/">Guides</a> · <a href="../../">QDB Trading Desk</a></p>
+</main>
+
+<script>
+(function(){
+const track=n=>{try{window.goatcounter&&goatcounter.count&&goatcounter.count({path:n,title:n,event:true})}catch(e){}};
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $=id=>document.getElementById(id), mono='font-family="JetBrains Mono, monospace"';
+
+/* Five losing sells into an uptrend. RISK = % of the account lost on each: 2, 2, then doubled each time. */
+const RISK=[2,2,4,8,16], SIZE=["1x","1x","2x","4x","8x"], DAYS=6, SHAPE=[0,.35,-.45,.1,-.25,.5,.2,1], STEP=1.6;
+const EQ=[10000];RISK.forEach(r=>EQ.push(EQ[EQ.length-1]*(1-r/100)));
+const PATH=[];for(let d=0;d<DAYS;d++)SHAPE.forEach((v,i)=>{if(d&&!i)return;PATH.push([d+i/(SHAPE.length-1),(d+v)*STEP])});
+let lost=2,shown=2,over=false,walked=false,raf=null;
+function draw(){
+  const el=$("chart"),C=(el.clientWidth||600)<560,W=C?560:960,H=C?500:380,L=14,R=W-14,T=26,B=H-34,fs=C?20:14;
+  const X=d=>L+(R-L)*d/DAYS,Y=v=>B-(B-T)*(v+2.3)/(DAYS*STEP+2.9);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="A steadily rising price. ${lost} sell trades against the trend have been stopped out${walked?", then the trader walked away":""}."><rect width="${W}" height="${H}" fill="#0a1220"/>`;
+  for(let d=0;d<DAYS;d++){s+=`<line x1="${X(d)}" x2="${X(d)}" y1="${T}" y2="${B}" stroke="#1e293b"/><text x="${X(d+.5)}" y="${H-10}" text-anchor="middle" ${mono} font-size="${fs-2}" fill="#8592ab">${C?"D":"DAY "}${d+1}</text>`;}
+  if(walked)s+=`<rect x="${X(lost)}" y="${T}" width="${R-X(lost)}" height="${B-T}" fill="rgba(34,197,94,.09)"/><text x="${X((lost+DAYS)/2)}" y="${B-14}" text-anchor="middle" ${mono} font-size="${fs}" font-weight="700" fill="#86efac">${lost>=5?"FLAT":"NO POSITION"}</text>`;
+  const pts=PATH.filter(p=>p[0]<=shown+1e-9),nx=PATH[pts.length];
+  if(nx&&pts.length){const a=pts[pts.length-1],f=(shown-a[0])/(nx[0]-a[0]);if(f>0.001)pts.push([shown,a[1]+(nx[1]-a[1])*f]);}
+  s+=`<path d="${pts.map((p,i)=>(i?"L":"M")+X(p[0]).toFixed(1)+" "+Y(p[1]).toFixed(1)).join(" ")}" fill="none" stroke="#f5b83d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
+  const trades=walked?lost:Math.min(5,Math.ceil(shown-1e-9));
+  for(let k=0;k<trades;k++){
+    const x0=X(k),x1=X(k+1),y0=Y(k*STEP),y1=Y((k+1)*STEP),hit=shown>=k+1-1e-9,r=6+k*k*.6;
+    s+=`<line x1="${x0+4}" x2="${x1}" y1="${y1}" y2="${y1}" stroke="#f87171" stroke-dasharray="5 5" opacity=".7"/>`;
+    s+=`<circle cx="${x0+r+2}" cy="${y0}" r="${r}" fill="#a78bfa"/><text x="${X(k+.5)}" y="${y0+(C?38:32)+r}" text-anchor="middle" ${mono} font-size="${fs-1}" font-weight="700" fill="#c4b5fd">${C?"":"SELL "}${SIZE[k]}</text>`;
+    if(hit)s+=`<path d="M${x1-9} ${y1-9} l18 18 m0 -18 l-18 18" stroke="#ef4444" stroke-width="5" stroke-linecap="round"/><text x="${x1-14}" y="${y1-12}" text-anchor="end" ${mono} font-size="${fs}" font-weight="700" fill="#fca5a5">-${RISK[k]}%</text>`;
+  }
+  $("chart").innerHTML=s+"</svg>";
+  const e=EQ[lost];$("sAcc").textContent="$"+Math.round(e).toLocaleString("en-US");$("sDown").textContent=(100-e/100).toFixed(1)+"%";$("sNeed").textContent="+"+((10000/e-1)*100).toFixed(1)+"%";
+}
+function say(n,t){$("capN").textContent=n;$("capT").innerHTML=t;}
+function buttons(busy){$("dbl").disabled=$("walk").disabled=!!busy;$("dbl").hidden=$("walk").hidden=over;$("again").hidden=!over||!!busy;}
+function run(to,ms,done){
+  cancelAnimationFrame(raf);const from=shown,t0=performance.now();buttons(true);
+  if(reduce){shown=to;done();draw();buttons();return;}
+  const f=t=>{const p=Math.max(0,Math.min(1,(t-t0)/ms));shown=from+(to-from)*p;if(p<1){draw();raf=requestAnimationFrame(f);}else{done();draw();buttons();}};
+  raf=requestAnimationFrame(f);
+}
+function start(){cancelAnimationFrame(raf);lost=2;shown=2;over=false;walked=false;draw();buttons();say("Two stop-outs","Down 4% over two days. It hurts, but it's a small hole. What do you do?");}
+$("dbl").addEventListener("click",()=>{track("psych-loss-double");say("Doubling up","It <b>has</b> to turn now, surely…");
+  run(lost+1,1300,()=>{lost++;
+    if(lost>=5){over=true;say("The damage","Five losses, and the last three did almost all the harm. Two planned losses cost about 4%. Doubling up turned that into <b>29%</b>, and now you need a <b>40%</b> gain just to get back to where you started.");}
+    else say("Stopped out again",lost===3?"The trend didn't care about your size. This one cost as much as the first two put together. Double up again?":"Another one, twice as big. You aren't trading the chart any more, you're trading the loss. Again?");});});
+$("walk").addEventListener("click",()=>{track("psych-loss-walk-"+lost);over=true;walked=true;const n=lost;say("Walking away","You close the platform…");
+  run(DAYS,1600,()=>say("You walked away",n===2?"The trend carried on without you, and it cost you nothing. You're down 4%, you need about 4% to get back, and you'll sit down next time with a clear head.":"Late, but still the right call. The trend carried on, and every further sell would have been stopped out too. It's never too late to stop digging."));});
+$("again").addEventListener("click",start);
+start();
+let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(draw,150)});
+
+const boxes=[...document.querySelectorAll("#chk input")];
+function check(){const n=boxes.filter(b=>b.checked).length;
+  $("chkN").textContent=n?"Walk away":"Nothing ticked";
+  $("chkT").innerHTML=n===0?"Good. Then it's just another trade: normal size, stop in place, plan followed.":n===1?"One is enough. Close the platform and come back tomorrow.":`That's ${n} out of 4. The elephant is wide awake. <b>Close the platform</b>. No trade you take now will be a good one.`;}
+boxes.forEach(b=>b.addEventListener("change",check));boxes.forEach(b=>b.checked=false);check();
+})();
+</script>
+</body>
+</html>

@@ -87,8 +87,8 @@ const PIECES=[
    blurb:"Your emotions are the elephant, your reasoning the rider. Watch what happens when a few headlines spook it, plus the dot-com bubble and why indices hit records in wartime."},
   {slug:"switch-strategies",title:"It's easier to switch strategies than to change yourself",tag:"Risk",live:true,
    blurb:"New strategy, a few wins, one big loss, blame the strategy. Why the thing to change is usually our risk management, and why it feels like the market hunts your stop."},
-  {title:"The trade after a loss",tag:"Coming soon",live:false,
-   blurb:"Why the next trade after a stop-out is the dangerous one, and a simple rule that stops revenge trading before it starts."}
+  {slug:"trade-after-a-loss",title:"The trade after a loss",tag:"Personal",live:true,
+   blurb:"Gold stopped me out two days in a row, I got angry and I doubled up. Why the next trade after a stop-out is the dangerous one, and a simple rule that stops revenge trading before it starts."}
 ];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 document.getElementById("pieceGrid").innerHTML=PIECES.map(p=>p.live
