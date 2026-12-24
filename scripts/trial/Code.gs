@@ -267,6 +267,12 @@ function sendEnded_(x) {
     'Your 14-day QDB Sheet trial has now ended and the sheet is no longer shared with you.',
     'Thanks for giving it a proper look.',
     '',
+    'How did it go? I\'d love to hear, good or bad. Just hit reply and tell me:',
+    '  1. Did it help with any of your trades? Which tab was most useful?',
+    '  2. What was confusing, or what was missing?',
+    '  3. What would make it worth paying for?',
+    'Even one line helps me make the sheet better, and I read every reply myself.',
+    '',
     'You can pick it back up any time:',
     ''
   ].concat(offerLines_()).concat([
@@ -277,7 +283,7 @@ function sendEnded_(x) {
     '',
     footer_()
   ]).join('\n');
-  send_(x.email, 'Your QDB Sheet trial has ended', body);
+  send_(x.email, 'Your QDB Sheet trial has ended: how did it go?', body);
 }
 
 function offerLines_() {
