@@ -171,7 +171,9 @@ function status(){
     const days = Math.ceil((new Date(YEAR, 11, 1) - now) / 864e5);
     st.textContent = `Door 1 opens on 1 December${days > 0 ? `, in ${days} day${days === 1 ? '' : 's'}` : ''}. Bookmark this page.`;
   }
-  document.getElementById('offer').innerHTML = '🎁 Until 31 December the QDB <b>Basic plan ($20)</b> includes everything. <a href="../../?ref=advent#pricing">See the plans →</a>';
+  document.getElementById('offer').innerHTML = now < new Date('2027-01-01T00:00:00Z')
+    ? '🎁 Until 31 December the QDB <b>Basic plan ($20)</b> includes everything, and you keep that price for as long as you stay subscribed. <a href="../../?ref=advent#pricing">See the plans →</a>'
+    : '🎁 See what the QDB Sheet and Discord can do for your trading. <a href="../../?ref=advent#pricing">See the plans →</a>';
 }
 
 function drawCal(){
@@ -203,7 +205,7 @@ function finish(d, stars, extra){
 function resultHTML(door, stars){
   const link = door.link ? `<a class="btn" href="../../${door.link[0]}?ref=advent-${door.day}">${esc(door.link[1])}</a>` : '';
   const next = door.day < 24 ? (unlocked(door.day + 1) ? `<button class="btn primary" data-next="${door.day + 1}">Open door ${door.day + 1} →</button>` : `<span class="muted" style="align-self:center">Door ${door.day + 1} opens on ${door.day + 1} December.</span>`) : '';
-  const gift = door.gift ? `<div class="gift"><h3>🎄 Merry Christmas from QDB</h3><p>You made it to the last door. Until 31 December, the Basic plan ($20 instead of $30) gets you everything: the full QDB Sheet with live crowd data every 15 minutes, the QDB Score for every pair, the Basket board and Discord.</p><div class="row"><a class="btn primary" href="../../?ref=advent-24#pricing">Claim the launch offer</a><a class="btn" href="../beat-the-crowd/?ref=advent-24">Play Beat the Crowd</a></div></div>` : '';
+  const gift = door.gift ? `<div class="gift"><h3>🎄 Merry Christmas from QDB</h3><p>You made it to the last door. ${now < new Date('2027-01-01T00:00:00Z') ? 'Until 31 December, the Basic plan ($20 instead of $30) gets you everything, and you keep that price for as long as you stay subscribed:' : 'Premium gets you everything:'} the full QDB Sheet with live crowd data every 15 minutes, the QDB Score for every pair, the Basket board and Discord.</p><div class="row"><a class="btn primary" href="../../?ref=advent-24#pricing">Claim the launch offer</a><a class="btn" href="../beat-the-crowd/?ref=advent-24">Play Beat the Crowd</a></div></div>` : '';
   return `<div class="result"><h3>${stars === 3 ? 'Perfect!' : stars ? 'Nice work.' : 'Tomorrow’s another door.'}</h3><div class="stars" aria-label="${stars} of 3 stars">${starStr(stars)}</div><div class="row">${next}${link}</div>${gift}</div>`;
 }
 function wireNext(){ box.querySelectorAll('[data-next]').forEach(b => b.onclick = () => openDoor(+b.dataset.next)); }

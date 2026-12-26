@@ -21,6 +21,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../guides/guides.css">
 <style>
+body:not(.promo) .promo-only{display:none}
 h1 em{color:var(--accent)}
 .hero-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:start}
 @media (max-width:820px){.hero-grid{grid-template-columns:1fr}}
@@ -173,7 +174,7 @@ h1 em{color:var(--accent)}
     <details class="qa"><summary>Is it really the full sheet?</summary><p>Yes. The same live QDB Sheet paying members use: Dashboard, Signal House, QDB Scores, Crowd Extremes, Bubbles, FXCM SSI, break-evens, failure rates, the SL &amp; TP Planner and one tab per market. See the full list in the <a href="../shop/?ref=trial#inside">shop</a>.</p></details>
     <details class="qa"><summary>What if I don't understand a tab?</summary><p>Every tab is explained in plain English in the <a href="../guides/sheet-faq/?ref=trial-faq">QDB Sheet FAQ</a>: what it shows, how to read it and the common mistake. The bubbles have <a href="../guides/sheet-faq/?ref=trial-faq#bubbles">their own section with a diagram</a>. Still stuck? Reply to any trial email.</p></details>
     <details class="qa"><summary>Do I need a Gmail?</summary><p>You need a Google account, because Google Sheets shares to Google accounts. A Gmail address is the simplest. A work address that signs in to Google works too.</p></details>
-    <details class="qa"><summary>How do I keep it after 14 days?</summary><p>Pay as you go with PayPal, one month at a time, or set and forget with Patreon. Until 31 December the <b>Basic plan at $20 includes the full Sheet</b> (normally $30). Put the same Google email in the PayPal note and your access carries on with no gap. All the options are in the <a href="../shop/?ref=trial#plans">shop</a>.</p></details>
+    <details class="qa"><summary>How do I keep it after 14 days?</summary><p>Pay as you go with PayPal, one month at a time, or set and forget with Patreon. <span class="promo-only">Until 31 December the <b>Basic plan at $20 includes the full Sheet</b> (normally $30), and if you join by then you keep that $20 price for as long as you stay subscribed. </span> Put the same Google email in the PayPal note and your access carries on with no gap. All the options are in the <a href="../shop/?ref=trial#plans">shop</a>.</p></details>
     <details class="qa"><summary>What does it cost if I forget?</summary><p>Nothing. We never ask for a card, so nothing can renew. On day 14 the sheet is simply un-shared.</p></details>
     <details class="qa"><summary>Is this a signal service?</summary><p>No. It's context for your own decisions. Never trade sentiment on its own: use it with your technical and fundamental analysis and strict <b>risk management</b>.</p></details>
     <details class="qa"><summary>Not ready for a trial?</summary><p>Start with the free <a href="../?ref=trial#free-sheet">QDB Data Lite sheet</a> or <a href="../setups/?ref=trial">today's setups to watch</a>. No sign-up for either.</p></details>
@@ -192,6 +193,10 @@ h1 em{color:var(--accent)}
   <p class="foot">Not ready? <a href="../shop/?ref=trial">See every plan in the shop</a> · <a href="../?ref=trial">Back to QDB Trading Desk</a></p>
 </main>
 
+<script>
+// Winter Promo switch, same as the homepage and shop: ends 1 Jan 2027 00:00 UTC (midnight UK)
+if (new Date() < new Date('2027-01-01T00:00:00Z')) document.body.classList.add('promo');
+</script>
 <script>
 (function(){
 'use strict';
