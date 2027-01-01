@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T22:00Z",
+ "updated": "2027-01-01T22:22Z",
  "puzzle": {
   "n": 32,
   "date": "2026-12-31",
@@ -59,27 +59,27 @@
   {
    "sym": "AUDJPY",
    "long": 84.0,
-   "score": 7
+   "score": 6
   },
   {
    "sym": "USDCAD",
-   "long": 18.0,
+   "long": 17.0,
    "score": 12
   }
  ],
- "teaser_at": "2026-12-31T22:00Z",
+ "teaser_at": "2027-01-01T22:22Z",
  "forecast": {
-  "id": "2026-12-31",
-  "sym": "CADJPY",
-  "long": 76.0,
-  "at": "2026-12-31T22:00Z"
+  "id": "2027-01-01",
+  "sym": "USDJPY",
+  "long": 26.0,
+  "at": "2027-01-01T22:22Z"
  },
  "forecast_result": {
-  "id": "2026-12-30",
-  "sym": "USDCAD",
-  "from": 16.0,
-  "to": 18.0,
-  "answer": "more",
-  "at": "2026-12-31T22:00Z"
+  "id": "2026-12-31",
+  "sym": "CADJPY",
+  "from": 76.0,
+  "to": 74.0,
+  "answer": "less",
+  "at": "2027-01-01T22:22Z"
  }
 }
